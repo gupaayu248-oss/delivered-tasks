@@ -1,0 +1,196 @@
+diff --git a/lib/dll/example/Makefile b/lib/dll/example/Makefile
+index 86cf690..115dced 100644
+--- a/lib/dll/example/Makefile
++++ b/lib/dll/example/Makefile
+@@ -18,8 +18,10 @@ CFLAGS  += -Wall -Wextra -Wundef -Wcast-qual -Wcast-align -Wshadow -Wswitch-enum
+            -Wdeclaration-after-statement -Wstrict-prototypes \
+            -Wpointer-arith -Wstrict-aliasing=1
+ CFLAGS  += $(MOREFLAGS)
+-CPPFLAGS:= -I$(ZSTDDIR) -DXXH_NAMESPACE=ZSTD_
++CPPFLAGS:= -I$(ZSTDDIR) -Ilib/common -Iprograms -DXXH_NAMESPACE=ZSTD_
+ FLAGS   := $(CFLAGS) $(CPPFLAGS) $(LDFLAGS)
++SRCS    := tests/fullbench.c programs/datagen.c programs/lorem.c programs/util.c programs/timefn.c programs/benchfn.c
++HDRS    := $(wildcard $(ZSTDDIR)/*.h programs/*.h lib/*.h lib/common/*.h tests/*.h)
+ 
+ 
+ # Define *.exe as extension for Windows systems
+@@ -29,7 +31,7 @@ else
+ EXT =
+ endif
+ 
+-.PHONY: default fullbench-dll fullbench-lib
++.PHONY: default all clean
+ 
+ 
+ default: all
+@@ -37,11 +39,11 @@ default: all
+ all: fullbench-dll fullbench-lib
+ 
+ 
+-fullbench-lib: fullbench.c datagen.c
+-	$(CC) $(FLAGS) $^ -o $@$(EXT) $(LIBDIR)/libzstd_static.lib
++fullbench-lib: $(SRCS) $(HDRS)
++	$(CC) $(FLAGS) $(SRCS) -o $@$(EXT) -DZSTD_DLL_IMPORT=0 $(LIBDIR)/libzstd_static.lib
+ 
+-fullbench-dll: fullbench.c datagen.c
+-	$(CC) $(FLAGS) $^ -o $@$(EXT) -DZSTD_DLL_IMPORT=1 $(DLLDIR)/libzstd.dll
++fullbench-dll: $(SRCS) $(HDRS)
++	$(CC) $(FLAGS) $(SRCS) -o $@$(EXT) -DZSTD_DLL_IMPORT=1 $(DLLDIR)/libzstd.dll
+ 
+ clean:
+ 	@$(RM) fullbench-dll$(EXT) fullbench-lib$(EXT) \
+diff --git a/lib/dll/example/build_package.bat b/lib/dll/example/build_package.bat
+index 0b91ff9..6d4d749 100644
+--- a/lib/dll/example/build_package.bat
++++ b/lib/dll/example/build_package.bat
+@@ -8,18 +8,28 @@ if exist "build\cmake\build\lib\Release\zstd_static.lib" set BUILD_TYPE=cmake
+ echo Detected build type: %BUILD_TYPE%
+ 
+ rem Create required directories
+-mkdir bin\dll bin\static bin\example bin\include
++mkdir bin\dll bin\static bin\example bin\include bin\example\tests bin\example\programs bin\example\lib\common
+ 
+ rem Copy common files using a subroutine. Exits immediately on failure.
+-call :copyFile "tests\fullbench.c" "bin\example\"
+-call :copyFile "programs\datagen.c" "bin\example\"
+-call :copyFile "programs\datagen.h" "bin\example\"
+-call :copyFile "programs\util.h" "bin\example\"
+-call :copyFile "programs\platform.h" "bin\example\"
+-call :copyFile "lib\common\mem.h" "bin\example\"
+-call :copyFile "lib\common\zstd_internal.h" "bin\example\"
+-call :copyFile "lib\common\error_private.h" "bin\example\"
+-call :copyFile "lib\common\xxhash.h" "bin\example\"
++call :copyFile "tests\fullbench.c" "bin\example\tests\"
++call :copyFile "programs\datagen.c" "bin\example\programs\"
++call :copyFile "programs\datagen.h" "bin\example\programs\"
++call :copyFile "programs\lorem.c" "bin\example\programs\"
++call :copyFile "programs\lorem.h" "bin\example\programs\"
++call :copyFile "programs\util.c" "bin\example\programs\"
++call :copyFile "programs\util.h" "bin\example\programs\"
++call :copyFile "programs\timefn.c" "bin\example\programs\"
++call :copyFile "programs\timefn.h" "bin\example\programs\"
++call :copyFile "programs\benchfn.c" "bin\example\programs\"
++call :copyFile "programs\benchfn.h" "bin\example\programs\"
++call :copyFile "programs\benchzstd.h" "bin\example\programs\"
++call :copyFile "programs\platform.h" "bin\example\programs\"
++call :copyFile "lib\zstd.h" "bin\example\lib\"
++call :copyFile "lib\common\mem.h" "bin\example\lib\common\"
++call :copyFile "lib\common\compiler.h" "bin\example\lib\common\"
++call :copyFile "lib\common\debug.h" "bin\example\lib\common\"
++call :copyFile "lib\common\portability_macros.h" "bin\example\lib\common\"
++call :copyFile "lib\common\zstd_deps.h" "bin\example\lib\common\"
+ call :copyFile "lib\dll\example\Makefile" "bin\example\"
+ call :copyFile "lib\dll\example\fullbench-dll.*" "bin\example\"
+ call :copyFile "lib\zstd.h" "bin\include\"
+diff --git a/lib/dll/example/fullbench-dll.vcxproj b/lib/dll/example/fullbench-dll.vcxproj
+index fbea783..dfb1cb8 100644
+--- a/lib/dll/example/fullbench-dll.vcxproj
++++ b/lib/dll/example/fullbench-dll.vcxproj
+@@ -93,7 +93,7 @@
+       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;ZSTD_DLL_IMPORT=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <TreatWarningAsError>true</TreatWarningAsError>
+       <EnablePREfast>false</EnablePREfast>
+-      <AdditionalIncludeDirectories>..\include</AdditionalIncludeDirectories>
++      <AdditionalIncludeDirectories>..\include;lib\common;programs</AdditionalIncludeDirectories>
+     </ClCompile>
+     <Link>
+       <SubSystem>Console</SubSystem>
+@@ -112,7 +112,7 @@
+       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;ZSTD_DLL_IMPORT=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <TreatWarningAsError>true</TreatWarningAsError>
+       <EnablePREfast>false</EnablePREfast>
+-      <AdditionalIncludeDirectories>..\include</AdditionalIncludeDirectories>
++      <AdditionalIncludeDirectories>..\include;lib\common;programs</AdditionalIncludeDirectories>
+     </ClCompile>
+     <Link>
+       <SubSystem>Console</SubSystem>
+@@ -131,7 +131,7 @@
+       <IntrinsicFunctions>true</IntrinsicFunctions>
+       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;ZSTD_DLL_IMPORT=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <EnablePREfast>false</EnablePREfast>
+-      <AdditionalIncludeDirectories>..\include</AdditionalIncludeDirectories>
++      <AdditionalIncludeDirectories>..\include;lib\common;programs</AdditionalIncludeDirectories>
+       <TreatWarningAsError>false</TreatWarningAsError>
+       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+     </ClCompile>
+@@ -156,7 +156,7 @@
+       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;ZSTD_DLL_IMPORT=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <TreatWarningAsError>false</TreatWarningAsError>
+       <EnablePREfast>false</EnablePREfast>
+-      <AdditionalIncludeDirectories>..\include</AdditionalIncludeDirectories>
++      <AdditionalIncludeDirectories>..\include;lib\common;programs</AdditionalIncludeDirectories>
+       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+     </ClCompile>
+     <Link>
+@@ -169,8 +169,12 @@
+     </Link>
+   </ItemDefinitionGroup>
+   <ItemGroup>
+-    <ClCompile Include="datagen.c" />
+-    <ClCompile Include="fullbench.c" />
++    <ClCompile Include="programs\benchfn.c" />
++    <ClCompile Include="programs\datagen.c" />
++    <ClCompile Include="programs\lorem.c" />
++    <ClCompile Include="programs\timefn.c" />
++    <ClCompile Include="programs\util.c" />
++    <ClCompile Include="tests\fullbench.c" />
+   </ItemGroup>
+   <ItemGroup>
+     <ClInclude Include="..\include\zstd.h" />
+diff --git a/tests/fullbench.c b/tests/fullbench.c
+index 5841e5d..3ba13d9 100644
+--- a/tests/fullbench.c
++++ b/tests/fullbench.c
+@@ -21,8 +21,8 @@
+ #include <assert.h>
+ 
+ #include "mem.h"         /* U32 */
+-#include "compress/zstd_compress_internal.h"
+ #ifndef ZSTD_DLL_IMPORT
++    #include "compress/zstd_compress_internal.h"
+     #include "zstd_internal.h"   /* ZSTD_decodeSeqHeaders, ZSTD_blockHeaderSize, ZSTD_getcBlockSize, blockType_e, KB, MB */
+     #include "decompress/zstd_decompress_internal.h"   /* ZSTD_DCtx struct */
+ #else
+@@ -628,6 +628,7 @@ local_compressSequencesAndLiterals(const void* input, size_t inputSize,
+     return ZSTD_compressSequencesAndLiterals(g_zcc, dst, dstCapacity, seqs, nbSeqs, literals, nbLiterals, nbLiterals + 8, decompressedSize);
+ }
+ 
++#ifndef ZSTD_DLL_IMPORT
+ static PrepResult prepConvertSequences(const void* src, size_t srcSize, int cLevel)
+ {
+     PrepResult r = PREPRESULT_INIT;
+@@ -686,6 +687,7 @@ local_convertSequences(const void* input, size_t inputSize,
+     (void)ZSTD_convertBlockSequences(g_zcc, seqs, nbSeqs, 0);
+     return nbSeqs;
+ }
++#endif
+ 
+ static size_t
+ check_compressedSequences(const void* compressed, size_t cSize, const void* orig, size_t origSize)
+@@ -705,6 +707,7 @@ check_compressedSequences(const void* compressed, size_t cSize, const void* orig
+     return 0;
+ }
+ 
++#ifndef ZSTD_DLL_IMPORT
+ static size_t
+ local_get1BlockSummary(const void* input, size_t inputSize,
+                        void* dst, size_t dstCapacity,
+@@ -724,6 +727,7 @@ local_get1BlockSummary(const void* input, size_t inputSize,
+     (void)ZSTD_get1BlockSummary(seqs, nbSeqs);
+     return nbSeqs;
+ }
++#endif
+ 
+ static PrepResult prepCopy(const void* src, size_t srcSize, int cLevel)
+ {
+@@ -783,9 +787,9 @@ static BenchScenario kScenarios[] = {
+     { "compressStream2, -T2, end", NULL, local_ZSTD_compress_generic_T2_end, check_compressedSequences },
+     { "compressSequences", prepSequences, local_compressSequences, check_compressedSequences },
+     { "compressSequencesAndLiterals", prepSequencesAndLiterals, local_compressSequencesAndLiterals, check_compressedSequences },
++#ifndef ZSTD_DLL_IMPORT
+     { "convertSequences (1st block)", prepConvertSequences, local_convertSequences, NULL },
+     { "get1BlockSummary (1st block)", prepConvertSequences, local_get1BlockSummary, NULL },
+-#ifndef ZSTD_DLL_IMPORT
+     { "decodeLiteralsHeader (1st block)", prepLiterals, local_ZSTD_decodeLiteralsHeader, NULL },
+     { "decodeLiteralsBlock (1st block)", prepLiterals, local_ZSTD_decodeLiteralsBlock, NULL },
+     { "decodeSeqHeaders (1st block)", prepSequences1stBlock, local_ZSTD_decodeSeqHeaders, NULL },

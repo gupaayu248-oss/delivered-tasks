@@ -1,0 +1,92 @@
+== PostgreSQL 18 on 127.0.0.1:5432, Redis 7.4 on 127.0.0.1:6379, mongod v7.0.14 ==
+== build ==
+PASS workspace build and typecheck
+== hidden checks: packages/agenda/core-ownership.test.ts ==
+CHECK T15 passed
+CHECK T16 passed
+CHECK T17 passed
+CHECK T18 passed
+CHECK T19 passed
+CHECK T20 passed
+CHECK T21 passed
+CHECK T22 passed
+CHECK T23 passed
+CHECK T24 passed
+CHECK T25 passed
+CHECK T26 passed
+CHECK T27 passed
+CHECK T28 passed
+CHECK T29 passed
+CHECK T30 passed
+CHECK T31 passed
+CHECK T32 passed
+CHECK T33 passed
+CHECK T34 passed
+CHECK T35 passed
+CHECK T36 passed
+CHECK T37 passed
+CHECK T38 passed
+CHECK T39 passed
+CHECK T40 passed
+CHECK T41 passed
+CHECK T42 passed
+CHECK T43 passed
+CHECK T44 passed
+CHECK T45 passed
+CHECK T46 passed
+CHECK T47 passed
+CHECK T48 passed
+CHECK T49 passed
+CHECK T50 passed
+CHECK T51 passed
+== hidden checks: packages/mongo-backend/repository-ownership.test.ts ==
+CHECK M01 passed
+CHECK M02 passed
+CHECK M03 passed
+CHECK M04 passed
+CHECK M05 passed
+CHECK M06 passed
+CHECK M07 passed
+CHECK M08 passed
+CHECK M09 passed
+CHECK M10 passed
+CHECK M11 passed
+CHECK M12 passed
+CHECK M13 passed
+CHECK M14 passed
+CHECK M52 passed
+== hidden checks: packages/postgres-backend/postgres-contract.test.ts ==
+CHECK PG1 passed
+CHECK PG2 passed
+CHECK PG3 passed
+== hidden checks: packages/redis-backend/redis-contract.test.ts ==
+CHECK RD1 passed
+CHECK RD2 passed
+CHECK RD3 passed
+PASS upstream packages/agenda (all) (207 tests, attempt 1)
+PASS upstream packages/postgres-backend (all) (233 tests, attempt 1)
+PASS upstream packages/redis-backend (all) (235 tests, attempt 1)
+CASE f2p-start-loss-is-a-skip passed
+CASE f2p-start-loss-restores-and-rejects passed
+CASE f2p-start-renews-generation passed
+CASE f2p-touch-chained-generations passed
+CASE f2p-touch-false-rolls-back passed
+CASE f2p-lock-lost-error-shape passed
+CASE f2p-stale-completion-writes-nothing passed
+CASE f2p-shutdown-preserves-takeover passed
+CASE f2p-mongo-exact-millisecond-match passed
+CASE f2p-mongo-false-without-change passed
+CASE f2p-postgres-conditional-save passed
+CASE f2p-redis-conditional-save passed
+CASE p2p-touch-progress-values passed
+CASE p2p-progress-after-success passed
+CASE p2p-cancel-and-repository-errors passed
+CASE p2p-once-only-lifecycle-events passed
+CASE p2p-touches-settle-first passed
+CASE p2p-matching-completion passed
+CASE p2p-shutdown-starts-nothing passed
+CASE p2p-legacy-and-unlocked passed
+CASE p2p-mongo-unconditional-and-errors passed
+CASE p2p-build-and-types passed
+CASE p2p-upstream-regressions passed
+REWARD 1 (FAIL_TO_PASS 12/12, PASS_TO_PASS failures 0)

@@ -1,0 +1,38 @@
+{
+  "task": "originbench/colinhacks_zod_pr_6316",
+  "revision": "1.0.0",
+  "date": "2026-12-29",
+  "method": "both images built from this package with --network none; only /app/packages/zod/src transferred to the separate verifier",
+  "runs": [
+    {
+      "run": "oracle/run_1",
+      "reward": 1.0,
+      "cases": 27,
+      "passed": 27,
+      "failed": []
+    },
+    {
+      "run": "nop/run_1",
+      "reward": 0.0,
+      "cases": 27,
+      "passed": 12,
+      "failed": [
+        "f2p-safeparse-construction",
+        "f2p-fresh-error-own-properties",
+        "f2p-throwing-parse-construction",
+        "f2p-message-rendered-once",
+        "f2p-async-parse-construction",
+        "f2p-mini-construction",
+        "f2p-direct-construction",
+        "f2p-encode-decode-construction",
+        "f2p-schema-method-construction",
+        "f2p-object-schema-construction",
+        "f2p-add-issue-one-at-a-time",
+        "f2p-add-issues-in-batches",
+        "f2p-add-issue-after-read",
+        "f2p-helpers-never-render",
+        "f2p-minimal-renders-across-cycles"
+      ]
+    }
+  ]
+}

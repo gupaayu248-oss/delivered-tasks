@@ -1,0 +1,1709 @@
+{
+ "checks": {
+  "G1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    }
+   ]
+  },
+  "G2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "failed",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "A1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:f052bdcbd91a67810cf319a87ddeb2f2acdd27870ac9780b0d6b85e1b9b78e3a"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 9942962
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 2596
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 416822
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 386
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 42581
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 2259409
+    }
+   ]
+  },
+  "A2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:0ade87668c73f023d03968fd9515fa7b5bbb29b81272f81860c44ec51b972081"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 21241289
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 2205
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 1330528
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 213
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 36352
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 4861359
+    }
+   ]
+  },
+  "A3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:8af50ba8731e7b435d0a18d0a4391c8740dbdea98ab9e61e11c01fb9ca2a5e14"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 5203158
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 6772
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 488980
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 1508
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 135933
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 927470
+    }
+   ]
+  },
+  "A4": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:3816c6c8e567754439e82f95ce41a9134ac11061e3291c920687ee8665e6a3f5"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 1805531
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 2355
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 162483
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 537
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 41489
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 331694
+    }
+   ]
+  },
+  "A5": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:151adfab09c3bfabbd5749aac2c6218a1df815d3d4159a49c1b2689391b59ec8"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 10898334
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 9661
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 1430675
+    },
+    {
+     "field": "counters.peak",
+     "op": "le",
+     "value": 2833096
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 2539
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 229815
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 1552386
+    }
+   ]
+  },
+  "A6": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:0ade87668c73f023d03968fd9515fa7b5bbb29b81272f81860c44ec51b972081"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 5993294
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 2968
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 578499
+    },
+    {
+     "field": "counters.peak",
+     "op": "le",
+     "value": 1209330
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 829
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 75184
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 495422
+    }
+   ]
+  },
+  "A7": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:e1e8f41746e1ff285966abf9ecfeac425a18e6d9b8a2bcf45a4129ba4b3fa696"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 5130448
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 878478
+    }
+   ]
+  },
+  "A8": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:30561cd742d7bec45a199add3b08a72a85e4f156e1da9d4727c10552b7a54bf5"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 1357623
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 266021
+    }
+   ]
+  },
+  "B1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:8c7b70e57a68cc33b5471208d1a8a32abb59850e05bc931a1843222bbf8c292e"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 18098359
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 1872
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 1290498
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 13
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 20340
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 3804130
+    }
+   ]
+  },
+  "B2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:f052bdcbd91a67810cf319a87ddeb2f2acdd27870ac9780b0d6b85e1b9b78e3a"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 9514379
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 2596
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 416822
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 386
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 42581
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 1809831
+    }
+   ]
+  },
+  "B3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:0e61da1054227020671ac9ea175f77ffc36fa136409612e6827de0b6af2d93fd"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 9991811
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 3573
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 498793
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 1011
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 79440
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 2301413
+    }
+   ]
+  },
+  "B4": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:1fe1759cd6de2a49df79637b22ad8c3582806170b1ad8f705a59640d2d4bf8f0"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 1908274
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 2351
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 165720
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 536
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 42737
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 346345
+    }
+   ]
+  },
+  "B5": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:8af50ba8731e7b435d0a18d0a4391c8740dbdea98ab9e61e11c01fb9ca2a5e14"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 5152717
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 6772
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 488980
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 1508
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 135933
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 898162
+    }
+   ]
+  },
+  "B6": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:dd14e115d8bf7267bb91dd7baa1ed8cb8466fe12b8f6de3e7425b4912ff5302b"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 16273074
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 8993
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 1428240
+    },
+    {
+     "field": "counters.peak",
+     "op": "le",
+     "value": 2333208
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 2289
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 228597
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 1696565
+    }
+   ]
+  },
+  "B7": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:151adfab09c3bfabbd5749aac2c6218a1df815d3d4159a49c1b2689391b59ec8"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 10443216
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 9661
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 1430675
+    },
+    {
+     "field": "counters.peak",
+     "op": "le",
+     "value": 2833096
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 2539
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 229815
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 1474517
+    }
+   ]
+  },
+  "B8": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:493f6ae7409200ec416d65dcbf82bec783710b0f7c97eef0c5f2e280d914ba82"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 1489156
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 296497
+    }
+   ]
+  },
+  "B9": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:3ecdfd2332eb1eb5e03678042512b38ba1c568b6b90f1446cbd5e753df6c0079"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 16584926
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 1729
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 1047850
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 167
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 30493
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 3797501
+    }
+   ]
+  },
+  "B10": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:2399f5d06e85bd2c0b2c68bc081ff5e7aa185edeb560bc0de40c5bd4d0c37cad"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 3105106
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 4051
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 279688
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 899
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 76417
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 554372
+    }
+   ]
+  },
+  "B11": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:c93476ec84c3ca1fcb0641028398662f1cd2d673709d83a8be5f788f26896a9f"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 6339806
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 5828
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 780301
+    },
+    {
+     "field": "counters.peak",
+     "op": "le",
+     "value": 1672912
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 1530
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 132570
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 929485
+    }
+   ]
+  },
+  "B12": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:dd4a4ae5855f432eb3484881291c95f74b7caceb2e01525f9a25b14e91c02793"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 2993313
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 525720
+    }
+   ]
+  },
+  "C1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:1da9420b877981c5abb67543e2bb9818b414aa09c4e8ee484c8d348bae518a2a"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 23531016
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 17169
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 1217811
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 3526
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 327688
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 5598525
+    }
+   ]
+  },
+  "C2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:ba6c0c8f05a475556de3e0b1259a389aba1b9dc30b339ae1b89a562ad822a005"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 3069148
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 4271
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 293187
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 928
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 79359
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 525874
+    }
+   ]
+  },
+  "C3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:a277ff24c5cf073580bcbd86ea887c78fed4cf6206c45031d4893762ad717d2f"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 1524474
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 2488
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 165401
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 467
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 42040
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 230598
+    }
+   ]
+  },
+  "C4": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:8f41d15c0e9cb0c20e57fe39a2396ed7f5b2736f230820a3fefb30e6f5b52bd0"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 1560703
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 2105
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 142000
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 471
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 38531
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 279682
+    }
+   ]
+  },
+  "C5": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:9cf32cc5cba9dc1b05266bb795d9a06b7ee037bc50e92f789715f96cf0316ba3"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 12015390
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 20400
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 1365901
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 4407
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 365344
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 1944396
+    }
+   ]
+  },
+  "C6": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:2d81445634140d7644ed4d74ed074df3ca7f6cc413280085afeacc66d603c1cd"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 3184379
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 2571
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 570326
+    },
+    {
+     "field": "counters.peak",
+     "op": "le",
+     "value": 915920
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 387
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 60655
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 463214
+    }
+   ]
+  },
+  "C7": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:f5b5179e5bbaca15f5e42b8e54b0a299a82a5ca14b6057007132f1c0c2eb4a65"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 5071098
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 4937
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 731959
+    },
+    {
+     "field": "counters.peak",
+     "op": "le",
+     "value": 1495616
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 1202
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 117865
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 795749
+    }
+   ]
+  },
+  "C8": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:d12cf41e28b5400eb43206d14f2ab67778f31c119de83f5d7c69a32c20eb0a6f"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 2744312
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 2422
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 274919
+    },
+    {
+     "field": "counters.peak",
+     "op": "le",
+     "value": 654560
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 602
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 74171
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 657068
+    }
+   ]
+  },
+  "C9": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:0959c1ef763af3352cf1b282103e1f6643eeda312abac34cdd6b039311f518f9"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 3427092
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 1206
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 117294
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 242
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 31519
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 792253
+    }
+   ]
+  },
+  "C10": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:80803666bb4de36c62b6879162789fbcc2d5b314b8c1c09feb5d87c569e42259"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 9120308
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 2167
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 318119
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 273
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 33282
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 2048107
+    }
+   ]
+  },
+  "C12": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:8488df2b6d5b611a58916fc21a0d3fcf198f7477829edd99b382a5ec24a7e028"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 1389493
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 277064
+    }
+   ]
+  },
+  "D1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:83183590855067641c921a2afaacd36fe517ebe795cfab15687423be682a79c5"
+    }
+   ]
+  },
+  "D2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:df741632c8c533f40fd3e31b729aafd085e753f85fe925e94606ad6fcc5e7579"
+    }
+   ]
+  },
+  "D3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:555d40545a0246f86eb4873f8f485df764bb2dafbc8ed09d10f971730401ff8d"
+    }
+   ]
+  },
+  "D4": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:1a373cfc8d7819b11c6aa2537b7c102a5a2e4924e5edf52faabdc932e9023d35"
+    }
+   ]
+  },
+  "D5": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:5730b07e32d6aaa29e8da80dac944aa661227db63be10bd751459c3ce384e0ca"
+    }
+   ]
+  },
+  "D6": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:3208f55b583d4480bec8d55cab297f55a024d7bae8a7d2e991ad97217a69c0a9"
+    }
+   ]
+  },
+  "E1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:03aa6c856f0ba90285bcab3e07d79bd09d7e88faf4e421dbf79eaef6c9bab621"
+    }
+   ]
+  },
+  "E2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:1a437095eb0f2a476b3876a7a1671a79dfe7d17ed4024b88b547dc90851326ed"
+    },
+    {
+     "field": "counters.end_bytes_9",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.end_blocks_9",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.end_blocks_1",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.peak_9",
+     "op": "ratio_le",
+     "denominator": "counters.peak_1",
+     "value": 1.0
+    }
+   ]
+  },
+  "F1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:a35692b92c8bee165b87fdcc7cf7a2176493960e0705694847c6bfaa1623ed25"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 7134195
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 689
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 488010
+    },
+    {
+     "field": "counters.peak",
+     "op": "le",
+     "value": 960262
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 193
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 25492
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 183465
+    }
+   ]
+  },
+  "F2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:4538d9cdc6658dea598e8e3e531cbc447db9a8f2111fbd73dec17d2a9ef06870"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 34058
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 53
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 3062
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 13
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 805
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 6551
+    }
+   ]
+  },
+  "F3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:25ca882a0f32eb92aa7e5ee99538841ecd8d81a408653f1dccbb8e36c1accbf5"
+    },
+    {
+     "field": "counters.ir",
+     "op": "le",
+     "value": 6565290
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 1551
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 255322
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 105
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 14615
+    },
+    {
+     "field": "counters.ir",
+     "op": "ge",
+     "value": 1306967
+    }
+   ]
+  },
+  "F5": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:a8f51944393719a4b1d2d52482c3600301bf8f7c215d0adee4222bbca94b72de"
+    },
+    {
+     "field": "counters.blocks",
+     "op": "le",
+     "value": 1858
+    },
+    {
+     "field": "counters.bytes",
+     "op": "le",
+     "value": 424237
+    },
+    {
+     "field": "counters.peak",
+     "op": "le",
+     "value": 835498
+    },
+    {
+     "field": "counters.blocks",
+     "op": "ge",
+     "value": 518
+    },
+    {
+     "field": "counters.bytes",
+     "op": "ge",
+     "value": 48318
+    }
+   ]
+  },
+  "G3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "failed",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "files.unit-json_patch",
+     "op": "eq",
+     "value": [
+      10,
+      0,
+      1457,
+      0,
+      0
+     ]
+    },
+    {
+     "field": "files.unit-json_pointer",
+     "op": "eq",
+     "value": [
+      8,
+      0,
+      211102,
+      0,
+      0
+     ]
+    },
+    {
+     "field": "files.unit-diagnostics",
+     "op": "eq",
+     "value": [
+      8,
+      0,
+      2141,
+      0,
+      0
+     ]
+    },
+    {
+     "field": "files.unit-ordered_json",
+     "op": "eq",
+     "value": [
+      5,
+      0,
+      49,
+      0,
+      0
+     ]
+    },
+    {
+     "field": "files.unit-alt-string",
+     "op": "eq",
+     "value": [
+      1,
+      0,
+      69,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ }
+}

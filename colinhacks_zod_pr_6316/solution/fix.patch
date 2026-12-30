@@ -1,0 +1,216 @@
+diff --git a/packages/zod/src/v4/classic/errors.ts b/packages/zod/src/v4/classic/errors.ts
+index e4eb99d..a32f84a 100644
+--- a/packages/zod/src/v4/classic/errors.ts
++++ b/packages/zod/src/v4/classic/errors.ts
+@@ -22,44 +22,71 @@ export interface ZodError<T = unknown> extends $ZodError<T> {
+   isEmpty: boolean;
+ }
+ 
++const _ownedProto: symbol = /*@__PURE__*/ Symbol.for("zod.ownedProto");
++function ownedProto(inst: object): object | undefined {
++  for (let p = Object.getPrototypeOf(inst); p; p = Object.getPrototypeOf(p)) {
++    const owner = Object.getOwnPropertyDescriptor(p, _ownedProto)?.value;
++    if (owner === "$ZodError" || owner === "ZodError") return p;
++  }
++  return undefined;
++}
++const _installedProtos = /* @__PURE__ */ new WeakSet<object>();
++
++/* The message is rendered on demand, so adding issues only has to drop the cached rendering. */
++function touch(self: ZodError): void {
++  (self._zod as { message?: string | undefined }).message = undefined;
++}
++
++const helpers: Record<string, (self: ZodError) => unknown> = {
++  format: (self) => (mapper: any) => core.formatError(self, mapper),
++  flatten: (self) => (mapper: any) => core.flattenError(self, mapper),
++  addIssue: (self) => (issue: any) => {
++    self.issues.push(issue);
++    touch(self);
++  },
++  addIssues: (self) => (issues: any) => {
++    self.issues.push(...issues);
++    touch(self);
++  },
++};
++
++function isEmptyGetter(this: ZodError) {
++  return this.issues.length === 0;
++}
++
+ const initializer = (inst: ZodError, issues: core.$ZodIssue[]) => {
+   $ZodError.init(inst, issues);
+   inst.name = "ZodError";
+-  Object.defineProperties(inst, {
+-    format: {
+-      value: (mapper: any) => core.formatError(inst, mapper),
+-      // enumerable: false,
+-    },
+-    flatten: {
+-      value: (mapper: any) => core.flattenError(inst, mapper),
+-      // enumerable: false,
+-    },
+-    addIssue: {
+-      value: (issue: any) => {
+-        inst.issues.push(issue);
+-        inst.message = JSON.stringify(inst.issues, util.jsonStringifyReplacer, 2);
+-      },
+-      // enumerable: false,
+-    },
+-    addIssues: {
+-      value: (issues: any) => {
+-        inst.issues.push(...issues);
+-        inst.message = JSON.stringify(inst.issues, util.jsonStringifyReplacer, 2);
++
++  const proto = ownedProto(inst);
++  if (!proto) {
++    // foreign object: keep the helpers on the object itself
++    for (const key in helpers) {
++      Object.defineProperty(inst, key, { value: helpers[key]!(inst) });
++    }
++    Object.defineProperty(inst, "isEmpty", { get: isEmptyGetter });
++    return;
++  }
++  if (_installedProtos.has(proto)) return;
++  _installedProtos.add(proto);
++  /* Helpers are non-enumerable lazy getters on the shared prototype. On first access the getter
++   * allocates the per-instance closure and caches it as an own property, so detached usage works
++   * and nothing is allocated for helpers that are never touched. */
++  for (const key in helpers) {
++    Object.defineProperty(proto, key, {
++      configurable: true,
++      enumerable: false,
++      get(this: ZodError) {
++        const value = helpers[key]!(this);
++        Object.defineProperty(this, key, { value, configurable: true, writable: true });
++        return value;
+       },
+-      // enumerable: false,
+-    },
+-    isEmpty: {
+-      get() {
+-        return inst.issues.length === 0;
++      set(this: ZodError, value: unknown) {
++        Object.defineProperty(this, key, { value, configurable: true, writable: true });
+       },
+-      // enumerable: false,
+-    },
+-  });
+-  // Object.defineProperty(inst, "isEmpty", {
+-  //   get() {
+-  //     return inst.issues.length === 0;
+-  //   },
+-  // });
++    });
++  }
++  Object.defineProperty(proto, "isEmpty", { configurable: true, enumerable: false, get: isEmptyGetter });
+ };
+ export const ZodError: core.$constructor<ZodError> = /*@__PURE__*/ core.$constructor("ZodError", initializer);
+ export const ZodRealError: core.$constructor<ZodError> = /*@__PURE__*/ core.$constructor("ZodError", initializer, {
+diff --git a/packages/zod/src/v4/core/core.ts b/packages/zod/src/v4/core/core.ts
+index c191fdb..726f593 100644
+--- a/packages/zod/src/v4/core/core.ts
++++ b/packages/zod/src/v4/core/core.ts
+@@ -14,6 +14,8 @@ export const NEVER: never = /*@__PURE__*/ Object.freeze({
+   status: "aborted",
+ }) as never;
+ 
++const OWNED_PROTO: symbol = /*@__PURE__*/ Symbol.for("zod.ownedProto");
++
+ export /*@__NO_SIDE_EFFECTS__*/ function $constructor<T extends ZodTrait, D = T["_zod"]["def"]>(
+   name: string,
+   initializer: (inst: T, def: D) => void,
+@@ -65,6 +67,10 @@ export /*@__NO_SIDE_EFFECTS__*/ function $constructor<T extends ZodTrait, D = T[
+     return inst;
+   }
+ 
++  // Mark the prototypes this constructor owns (with its name) so error initializers can tell them apart from foreign ones.
++  Object.defineProperty(_.prototype, OWNED_PROTO, { value: name });
++  if (params?.Parent) Object.defineProperty(Definition.prototype, OWNED_PROTO, { value: name });
++
+   Object.defineProperty(_, "init", { value: init });
+   Object.defineProperty(_, Symbol.hasInstance, {
+     value: (inst: any) => {
+diff --git a/packages/zod/src/v4/core/errors.ts b/packages/zod/src/v4/core/errors.ts
+index 27f7c5a..734999d 100644
+--- a/packages/zod/src/v4/core/errors.ts
++++ b/packages/zod/src/v4/core/errors.ts
+@@ -227,22 +227,68 @@ export interface $ZodError<T = unknown> extends Error {
+   name: string;
+ }
+ 
++/* Rendering the message means pretty-printing every issue, so it is deferred until the message is
++ * first read and cached on the internals object. The accessor functions are shared by all
++ * instances. Assigning a message overrides the rendered one. */
++function _getMessage(this: $ZodError): string {
++  const internals = this._zod as { def: $ZodIssue[]; message?: string | undefined };
++  internals.message ??= JSON.stringify(internals.def, util.jsonStringifyReplacer, 2);
++  return internals.message;
++}
++function _setMessage(this: $ZodError, value: string): void {
++  (this._zod as { message?: string | undefined }).message = value;
++}
++const _messageDesc: PropertyDescriptor = {
++  get: _getMessage,
++  set: _setMessage,
++  enumerable: true,
++  configurable: true,
++};
++
++/* Shared helpers may only be installed on prototypes that zod itself created (see `$constructor`).
++ * A foreign object, an `Error` or an instance of an unrelated class that is passed to `init` keeps
++ * its helpers as own properties so nothing else observes them. */
++const _ownedProto: symbol = /*@__PURE__*/ Symbol.for("zod.ownedProto");
++function ownedProto(inst: object): object | undefined {
++  for (let p = Object.getPrototypeOf(inst); p; p = Object.getPrototypeOf(p)) {
++    const owner = Object.getOwnPropertyDescriptor(p, _ownedProto)?.value;
++    if (owner === "$ZodError" || owner === "ZodError") return p;
++  }
++  return undefined;
++}
++const _installedToString = /* @__PURE__ */ new WeakSet<object>();
++
+ const initializer = (inst: $ZodError, def: $ZodIssue[]): void => {
+   inst.name = "$ZodError";
+-  Object.defineProperty(inst, "_zod", {
+-    value: inst._zod,
+-    enumerable: false,
+-  });
+   Object.defineProperty(inst, "issues", {
+     value: def,
+     enumerable: false,
+   });
+-  inst.message = JSON.stringify(def, util.jsonStringifyReplacer, 2);
+-
+-  Object.defineProperty(inst, "toString", {
+-    value: () => inst.message,
+-    enumerable: false,
+-  });
++  Object.defineProperty(inst, "message", _messageDesc);
++
++  const proto = ownedProto(inst);
++  if (!proto) {
++    Object.defineProperty(inst, "toString", {
++      value: () => inst.message,
++      enumerable: false,
++    });
++  } else if (!_installedToString.has(proto)) {
++    _installedToString.add(proto);
++    /* `toString` is a lazy getter on the shared prototype: on first access it caches a per-instance
++     * closure so detached usage keeps working. */
++    Object.defineProperty(proto, "toString", {
++      configurable: true,
++      enumerable: false,
++      get(this: $ZodError) {
++        const value = () => this.message;
++        Object.defineProperty(this, "toString", { value, configurable: true, writable: true });
++        return value;
++      },
++      set(this: $ZodError, value: unknown) {
++        Object.defineProperty(this, "toString", { value, configurable: true, writable: true });
++      },
++    });
++  }
+ };
+ 
+ export const $ZodError: $constructor<$ZodError> = $constructor("$ZodError", initializer);

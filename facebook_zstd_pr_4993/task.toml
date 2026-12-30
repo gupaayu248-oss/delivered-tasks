@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = ["/app/lib", "/app/programs", "/app/tests"]
+
+[task]
+name = "originbench/facebook_zstd_pr_4993"
+version = "1.0.0"
+description = "Repair zstd's prebuilt Windows-style binary package so its bundled benchmark example builds from the package alone in both static and dynamic flavours, warning-free under strict flags, with an incremental make build and a structurally consistent Visual Studio project, without dropping packaged files or widening DLL exports (C, make, batch)."
+authors = [{ name = "Ayush Gupta" }]
+keywords = ["c", "zstd", "build-repair", "packaging", "makefile", "windows-batch", "visual-studio", "dll"]
+
+[metadata]
+language = "C"
+framework = "GNU Make (GCC 13)"
+workflow = "Build failure repair"
+domain = "Software engineering"
+subdomain = "Build system configuration"
+origin = "repository"
+repository = "https://github.com/facebook/zstd"
+issue = "https://github.com/facebook/zstd/pull/4993"
+base_commit = "a6cb2798449608c0143f957ae738b02575b3fca4"
+expert_minutes = 300
+agent_tools = ["bash", "gcc", "make", "python3"]
+verifier_tools = ["bash", "gcc", "make", "python3"]
+
+[agent]
+timeout_sec = 2400
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 2400
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 1200
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "no-network"

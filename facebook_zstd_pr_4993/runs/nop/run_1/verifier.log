@@ -1,0 +1,79 @@
+wiped 0 build/staging path(s)
+=== root_checks.py (inspection of the prepared tree, before any candidate code runs)
+{"changed_text_files_scanned": 0, "check_id": "F4", "files_with_new_suppressions": 0, "first": [], "status": "ok"}
+{"build_logic_preserved": true, "check_id": "F5", "dropped_package_files": 0, "first_dropped": [], "status": "ok"}
+{"check_id": "F6", "import_defs_unchanged": true, "policy_unchanged": true, "status": "ok"}
+=== runner_entry.sh (user runner, env -i, total limit 1500 s)
+runner_entry.sh exit code: 0
+--- runner stderr (last 60 lines)
+D2 lib: reported -1; missing ['compress', 'compress2', 'compressContinue', 'compressContinue_extDict', 'compressSequences', 'compressSequencesAndLiterals', 'compressStream', 'compressStream2, -T2, continue', 'compressStream2, -T2, end', 'compressStream2, continue', 'compressStream2, end', 'compressStream2, end & short', 'compressStream_freshCCtx', 'compress_freshCCtx', 'decompress', 'decompressContinue', 'decompressDCtx', 'decompressStream']; extra []
+D2 dll: reported -1; missing ['compress', 'compress2', 'compressContinue', 'compressContinue_extDict', 'compressSequences', 'compressSequencesAndLiterals', 'compressStream', 'compressStream2, -T2, continue', 'compressStream2, -T2, end', 'compressStream2, continue', 'compressStream2, end', 'compressStream2, end & short', 'compressStream_freshCCtx', 'compress_freshCCtx', 'decompress', 'decompressContinue', 'decompressDCtx', 'decompressStream']; extra []
+=== checks
+G1 PASS
+G2 PASS
+A1 PASS
+A2 PASS
+A3 FAIL rc == 0 (got 2)
+A4 FAIL rc == 0 (got 2); diagnostics == 0 (got 2)
+B1 FAIL rc == 0 (got 2); exists == True (got False)
+B2 FAIL rc == 0 (got 2); exists == True (got False)
+B3 FAIL is_elf == True (got False); needs_dll == True (got False); imported_zstd_symbols ge 20.0 (got 0.0)
+B4 FAIL is_elf == True (got False); defined_zstd_symbols ge 100.0 (got 0.0)
+B5 FAIL rc == 0 (got 2); diagnostics == 0 (got 2)
+B6 FAIL rc == 0 (got 2); diagnostics == 0 (got 2)
+C1 PASS
+C2 PASS
+C3 FAIL rcs == [0, 0, 0, 0, 0, 0, 0, 1, 11] (got []); scenarios_reported ge 7.0 (got 0.0); digest == 'sha256:e867ee8caaf85c45d1a5ecca5f4505f44e0ffe644d105a9e9cb8d71705985a09' (got 'sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')
+C4 FAIL rcs == [0, 0, 0, 0, 0, 0, 0, 1, 11] (got []); scenarios_reported ge 7.0 (got 0.0); digest == 'sha256:e867ee8caaf85c45d1a5ecca5f4505f44e0ffe644d105a9e9cb8d71705985a09' (got 'sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')
+D1 PASS
+D2 FAIL lib_reported == 18 (got -1); lib_missing == 0 (got 18); dll_reported == 18 (got -1)
+D3 PASS
+D4 PASS
+D5 FAIL compile_commands ge 2.0 (got 1.0)
+E1 PASS
+E2 FAIL rc == 0 (got 2); both_built == True (got False)
+E3 FAIL clean_rc == 0 (got 2); binaries_left == 0 (got 9); rebuild_rc == 0 (got 2)
+E4 FAIL lib_built == True (got False); dll_built == True (got False); lib_sources ge 1.0 (got 0.0)
+F1 PASS
+F2 FAIL unresolved_configs == 0 (got 4)
+F3 PASS
+F4 PASS
+F5 PASS
+F6 PASS
+F7 PASS
+H3 FAIL mismatch == 0 (got 99)
+H4 FAIL mismatch == 0 (got 99)
+H5 FAIL lib_mismatch == 0 (got 99); dll_mismatch == 0 (got 99)
+CASE f2p-package-example-builds failed
+CASE f2p-package-zero-diagnostics failed
+CASE f2p-static-flavour-builds-alone failed
+CASE f2p-dynamic-flavour-builds-alone failed
+CASE f2p-dynamic-flavour-links-dll failed
+CASE f2p-static-flavour-embeds-library failed
+CASE f2p-debug-profile-clean failed
+CASE f2p-ndebug-profile-clean failed
+CASE f2p-static-flavour-runs-correctly failed
+CASE f2p-dynamic-flavour-runs-correctly failed
+CASE f2p-exact-exported-scenarios failed
+CASE f2p-strict-flags-kept failed
+CASE f2p-relocated-parallel-build failed
+CASE f2p-clean-then-rebuild failed
+CASE f2p-incremental-rebuilds failed
+CASE f2p-vs-headers-resolve failed
+CASE p2p-repo-benchmark-builds passed
+CASE p2p-repo-benchmark-runs passed
+CASE p2p-repo-scenario-list passed
+CASE p2p-package-assembles passed
+CASE p2p-package-layout-intact passed
+CASE p2p-consumer-links-static-library passed
+CASE p2p-consumer-links-dll passed
+CASE p2p-dll-exports-unchanged passed
+CASE p2p-no-outside-header-dirs passed
+CASE p2p-reassembly-stable passed
+CASE p2p-vs-sources-in-package passed
+CASE p2p-vs-make-source-parity passed
+CASE p2p-no-new-suppressions passed
+CASE p2p-shipped-files-and-logic-kept passed
+CASE p2p-vs-diagnostic-policy-kept passed
+CASE p2p-vs-project-structure-resolves passed
+REWARD 0 (FAIL_TO_PASS 0/16, PASS_TO_PASS failures 0)

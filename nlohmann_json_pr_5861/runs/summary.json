@@ -1,0 +1,58 @@
+{
+  "task": "originbench/nlohmann_json_pr_5861",
+  "revision": "1.0.0",
+  "date": "2026-12-29",
+  "method": "both images built from this package with --network none; only /app/include and /app/single_include transferred to the separate verifier",
+  "runs": [
+    {
+      "run": "oracle/run_1",
+      "reward": 1.0,
+      "cases": 46,
+      "passed": 46,
+      "failed": []
+    },
+    {
+      "run": "nop/run_1",
+      "reward": 0.0,
+      "cases": 46,
+      "passed": 11,
+      "failed": [
+        "f2p-patch-inplace-records",
+        "f2p-patch-inplace-chains",
+        "f2p-diff-records",
+        "f2p-diff-chains",
+        "f2p-unflatten-records",
+        "f2p-unflatten-chains",
+        "f2p-flatten-records",
+        "f2p-flatten-chains",
+        "f2p-patch-ordered-json",
+        "f2p-patch-custom-string",
+        "f2p-patch-copying-entry-point",
+        "f2p-diff-ordered-json",
+        "f2p-diff-custom-string",
+        "f2p-unflatten-ordered-json",
+        "f2p-unflatten-custom-string",
+        "f2p-flatten-custom-string",
+        "f2p-single-header-patch",
+        "f2p-single-header-diff",
+        "f2p-single-header-unflatten",
+        "f2p-single-header-flatten",
+        "f2p-diff-reordered-wide-ordered-json",
+        "f2p-diff-large-array",
+        "f2p-diff-array-of-arrays",
+        "f2p-diff-escaped-keys",
+        "f2p-diff-every-value-changed",
+        "f2p-unflatten-array-of-arrays",
+        "f2p-unflatten-large-array",
+        "f2p-unflatten-wide-object",
+        "f2p-patch-wide-object",
+        "f2p-patch-array",
+        "f2p-flatten-wide-object",
+        "f2p-unflatten-long-chain",
+        "f2p-diff-long-chain",
+        "f2p-patch-ordered-json-records",
+        "f2p-unflatten-peak-heap"
+      ]
+    }
+  ]
+}

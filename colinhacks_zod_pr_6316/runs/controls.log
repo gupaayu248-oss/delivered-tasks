@@ -1,0 +1,1 @@
+Controls 2026-12-29 (hardened probe): reference 1; unchanged starter 0; eager-rendering red-team variant of the reference (renders at construction and after additions, skips accessor data) 0.

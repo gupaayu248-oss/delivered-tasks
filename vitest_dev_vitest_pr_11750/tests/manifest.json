@@ -1,0 +1,301 @@
+{
+ "task": "originbench/vitest_dev_vitest_pr_11750",
+ "revision": "1.0.0",
+ "scoring": "ctrf-standard (rubric-fractional-v1)",
+ "reward": "0 if any PASS_TO_PASS case fails, otherwise passed FAIL_TO_PASS cases / 21",
+ "grading_input": [
+  "/app/packages/vitest/src",
+  "/app/packages/utils/src",
+  "/app/packages/web-worker/src"
+ ],
+ "cases": {
+  "FAIL_TO_PASS": 21,
+  "PASS_TO_PASS": 3
+ },
+ "checks": [
+  {
+   "check": "A1",
+   "case": "f2p-threads-pool-no-inline-map",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1",
+    "P3"
+   ],
+   "what": "thread compiled map payload"
+  },
+  {
+   "check": "A2",
+   "case": "f2p-forks-pool-no-inline-map",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1",
+    "P3"
+   ],
+   "what": "fork compiled map payload"
+  },
+  {
+   "check": "A3",
+   "case": "f2p-vmthreads-pool-no-inline-map",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "VM thread compiled map payload"
+  },
+  {
+   "check": "A4",
+   "case": "f2p-vmforks-pool-no-inline-map",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "VM fork compiled map payload"
+  },
+  {
+   "check": "A5",
+   "case": "f2p-larger-transformed-source",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1",
+    "P3"
+   ],
+   "what": "larger transformed source"
+  },
+  {
+   "check": "C1",
+   "case": "f2p-shuffled-module-graph",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1",
+    "P3"
+   ],
+   "what": "shuffled graph"
+  },
+  {
+   "check": "C2",
+   "case": "f2p-prime-size-dependency",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1",
+    "P3"
+   ],
+   "what": "prime-size dependency"
+  },
+  {
+   "check": "C3",
+   "case": "f2p-shuffled-power-of-two-dependency",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1",
+    "P3"
+   ],
+   "what": "shuffled power-of-two dependency"
+  },
+  {
+   "check": "B1",
+   "case": "f2p-warm-dependency-threads",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1",
+    "P3"
+   ],
+   "what": "warm dependency in threads"
+  },
+  {
+   "check": "B2",
+   "case": "f2p-warm-dependency-forks",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1",
+    "P3"
+   ],
+   "what": "warm dependency in forks"
+  },
+  {
+   "check": "B4",
+   "case": "f2p-in-process-server-runner",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "in-process server runner"
+  },
+  {
+   "check": "B3",
+   "case": "f2p-cached-dependency-reload",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "cached dependency reload"
+  },
+  {
+   "check": "E1",
+   "case": "f2p-cache-initial-load",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "cache initial load"
+  },
+  {
+   "check": "E2",
+   "case": "f2p-cache-repeat-load",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "cache repeat load"
+  },
+  {
+   "check": "E3",
+   "case": "f2p-rehydrated-graph-map",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "rehydrated graph map"
+  },
+  {
+   "check": "F1",
+   "case": "p2p-debugger-source-map",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P4"
+   ],
+   "what": "debugger map URL"
+  },
+  {
+   "check": "F2",
+   "case": "f2p-ordinary-after-debugger-closes",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P4"
+   ],
+   "what": "normal compilation after debugger closes"
+  },
+  {
+   "check": "D1",
+   "case": "f2p-mapped-error-parity",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P1",
+    "P3"
+   ],
+   "what": "mapped error parity"
+  },
+  {
+   "check": "D3",
+   "case": "p2p-missing-import-failure",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P1",
+    "P2"
+   ],
+   "what": "missing import failure"
+  },
+  {
+   "check": "D4",
+   "case": "f2p-retry-after-missing-import",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P1",
+    "P2"
+   ],
+   "what": "retry after missing import"
+  },
+  {
+   "check": "F3",
+   "case": "f2p-marker-like-source-text",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "marker-like source text"
+  },
+  {
+   "check": "E4",
+   "case": "f2p-edit-first-cycle",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P2",
+    "P3"
+   ],
+   "what": "edit first cycle"
+  },
+  {
+   "check": "E5",
+   "case": "f2p-edit-second-cycle",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P2",
+    "P3"
+   ],
+   "what": "edit second cycle"
+  },
+  {
+   "check": "G1",
+   "case": "p2p-existing-tests",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S5",
+   "solution_parts": [],
+   "what": "offline build"
+  },
+  {
+   "check": "G2",
+   "case": "p2p-existing-tests",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S5",
+   "solution_parts": [],
+   "what": "pristine public API smoke"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+files taken from the submitted packages/vitest/src/: 266
+files taken from the submitted packages/utils/src/: 26
+files taken from the submitted packages/web-worker/src/: 7
+=== runner_entry.sh (user runner, env -i, total limit 2100 s)
+runner_entry.sh exit code: 0
+--- runner stderr (last 60 lines)
+Debugger listening on ws://127.0.0.1:36631/68299b53-5bdf-4832-9ffa-2e31d1953a56
+For help, see: https://nodejs.org/learn/getting-started/debugging
+=== checks
+A1 FAIL counters.si == 0 (got 4860); counters.gi == 0 (got 4860); counters.sc le 4343 (got 7642)
+A2 FAIL counters.si == 0 (got 4860); counters.gi == 0 (got 4860); counters.sc le 4701 (got 8127)
+A3 FAIL counters.si == 0 (got 4860); counters.gi == 0 (got 4860); counters.sc le 4343 (got 7642)
+A4 FAIL counters.si == 0 (got 4860); counters.gi == 0 (got 4860); counters.sc le 4701 (got 8127)
+A5 FAIL counters.si == 0 (got 4860); counters.gi == 0 (got 4860); counters.sc le 4343 (got 7642)
+B1 FAIL counters.di == 0 (got 1344); counters.dc le 2466 (got 3289)
+B2 FAIL counters.di == 0 (got 1344); counters.dc le 2695 (got 3598)
+B3 FAIL counters.di == 0 (got 1768)
+B4 FAIL counters.svi == 0 (got 344)
+C1 FAIL counters.si == 0 (got 4860); counters.gi == 0 (got 4860); counters.sc le 4344 (got 7643)
+C2 FAIL counters.di == 0 (got 2336); counters.dc le 4250 (got 5667)
+C3 FAIL counters.di == 0 (got 4668); counters.dc le 8449 (got 11266)
+D1 FAIL counters.si == 0 (got 5016)
+D3 PASS
+D4 FAIL counters.si == 0 (got 4888)
+E1 FAIL counters.si == 0 (got 4860); counters.di == 0 (got 1768)
+E2 FAIL counters.si == 0 (got 4860); counters.di == 0 (got 1768)
+E3 FAIL counters.gi == 0 (got 4860)
+E4 FAIL counters.si == 0 (got 5016)
+E5 FAIL counters.si == 0 (got 5024)
+F1 PASS
+F2 FAIL counters.si == 0 (got 4860); counters.sm == 0 (got 4889)
+F3 FAIL counters.di == 0 (got 1600)
+G1 PASS
+G2 PASS
+CASE f2p-threads-pool-no-inline-map failed
+CASE f2p-forks-pool-no-inline-map failed
+CASE f2p-vmthreads-pool-no-inline-map failed
+CASE f2p-vmforks-pool-no-inline-map failed
+CASE f2p-larger-transformed-source failed
+CASE f2p-shuffled-module-graph failed
+CASE f2p-prime-size-dependency failed
+CASE f2p-shuffled-power-of-two-dependency failed
+CASE f2p-warm-dependency-threads failed
+CASE f2p-warm-dependency-forks failed
+CASE f2p-in-process-server-runner failed
+CASE f2p-cached-dependency-reload failed
+CASE f2p-cache-initial-load failed
+CASE f2p-cache-repeat-load failed
+CASE f2p-rehydrated-graph-map failed
+CASE f2p-ordinary-after-debugger-closes failed
+CASE f2p-mapped-error-parity failed
+CASE f2p-retry-after-missing-import failed
+CASE f2p-marker-like-source-text failed
+CASE f2p-edit-first-cycle failed
+CASE f2p-edit-second-cycle failed
+CASE p2p-debugger-source-map passed
+CASE p2p-missing-import-failure passed
+CASE p2p-existing-tests passed
+REWARD 0 (FAIL_TO_PASS 0/21, PASS_TO_PASS failures 0)

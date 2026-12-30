@@ -1,0 +1,235 @@
+{
+  "schema": "requirements-v1",
+  "cases": [
+    {
+      "id": "f2p-patch-inplace-records",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`patch()` and `patch_inplace()` applying many operations to existing members and elements must allocate at most 50% of the heap blocks and at most 75% of the heap bytes, and execute at most 90% of the instructions"
+    },
+    {
+      "id": "f2p-patch-inplace-chains",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`patch()` and `patch_inplace()` applying many operations to existing members and elements must allocate at most 50% of the heap blocks and at most 75% of the heap bytes, and execute at most 90% of the instructions"
+    },
+    {
+      "id": "f2p-diff-records",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`diff()` must allocate at most 65% of the heap blocks and at most 80% of the heap bytes, and execute at most 90% of the instructions"
+    },
+    {
+      "id": "f2p-diff-chains",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`diff()` must allocate at most 65% of the heap blocks and at most 80% of the heap bytes, and execute at most 90% of the instructions"
+    },
+    {
+      "id": "f2p-unflatten-records",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`unflatten()` must allocate at most 60% of the heap bytes and at most 80% of the heap blocks, and execute at most 85% of the instructions"
+    },
+    {
+      "id": "f2p-unflatten-chains",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`unflatten()` must allocate at most 60% of the heap bytes and at most 80% of the heap blocks, and execute at most 85% of the instructions"
+    },
+    {
+      "id": "f2p-flatten-records",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`flatten()` of `json` documents and of documents with a custom string type must execute at most 80% of the instructions"
+    },
+    {
+      "id": "f2p-flatten-chains",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`flatten()` of `json` documents and of documents with a custom string type must execute at most 80% of the instructions"
+    },
+    {
+      "id": "f2p-patch-ordered-json",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "The patch, diff and unflatten limits also hold for `ordered_json` and for documents with a custom string type, and every limit holds in both the multi-header sources and the single-header distribution"
+    },
+    {
+      "id": "f2p-patch-custom-string",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "The patch, diff and unflatten limits also hold for `ordered_json` and for documents with a custom string type, and every limit holds in both the multi-header sources and the single-header distribution"
+    },
+    {
+      "id": "f2p-patch-copying-entry-point",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`patch()` and `patch_inplace()` applying many operations to existing members and elements must allocate at most 50% of the heap blocks and at most 75% of the heap bytes, and execute at most 90% of the instructions"
+    },
+    {
+      "id": "f2p-diff-ordered-json",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "The patch, diff and unflatten limits also hold for `ordered_json` and for documents with a custom string type, and every limit holds in both the multi-header sources and the single-header distribution"
+    },
+    {
+      "id": "f2p-diff-custom-string",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "The patch, diff and unflatten limits also hold for `ordered_json` and for documents with a custom string type, and every limit holds in both the multi-header sources and the single-header distribution"
+    },
+    {
+      "id": "f2p-unflatten-ordered-json",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "The patch, diff and unflatten limits also hold for `ordered_json` and for documents with a custom string type, and every limit holds in both the multi-header sources and the single-header distribution"
+    },
+    {
+      "id": "f2p-unflatten-custom-string",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "The patch, diff and unflatten limits also hold for `ordered_json` and for documents with a custom string type, and every limit holds in both the multi-header sources and the single-header distribution"
+    },
+    {
+      "id": "f2p-flatten-custom-string",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "The patch, diff and unflatten limits also hold for `ordered_json` and for documents with a custom string type, and every limit holds in both the multi-header sources and the single-header distribution"
+    },
+    {
+      "id": "f2p-single-header-patch",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "The patch, diff and unflatten limits also hold for `ordered_json` and for documents with a custom string type, and every limit holds in both the multi-header sources and the single-header distribution"
+    },
+    {
+      "id": "f2p-single-header-diff",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "The patch, diff and unflatten limits also hold for `ordered_json` and for documents with a custom string type, and every limit holds in both the multi-header sources and the single-header distribution"
+    },
+    {
+      "id": "f2p-single-header-unflatten",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "The patch, diff and unflatten limits also hold for `ordered_json` and for documents with a custom string type, and every limit holds in both the multi-header sources and the single-header distribution"
+    },
+    {
+      "id": "f2p-single-header-flatten",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "The patch, diff and unflatten limits also hold for `ordered_json` and for documents with a custom string type, and every limit holds in both the multi-header sources and the single-header distribution"
+    },
+    {
+      "id": "f2p-diff-reordered-wide-ordered-json",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`diff()` must allocate at most 65% of the heap blocks and at most 80% of the heap bytes, and execute at most 90% of the instructions"
+    },
+    {
+      "id": "f2p-diff-large-array",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`diff()` must allocate at most 65% of the heap blocks and at most 80% of the heap bytes, and execute at most 90% of the instructions"
+    },
+    {
+      "id": "f2p-diff-array-of-arrays",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`diff()` must allocate at most 65% of the heap blocks and at most 80% of the heap bytes, and execute at most 90% of the instructions"
+    },
+    {
+      "id": "f2p-diff-escaped-keys",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`diff()` must allocate at most 65% of the heap blocks and at most 80% of the heap bytes, and execute at most 90% of the instructions"
+    },
+    {
+      "id": "f2p-diff-every-value-changed",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`diff()` must allocate at most 65% of the heap blocks and at most 80% of the heap bytes, and execute at most 90% of the instructions"
+    },
+    {
+      "id": "f2p-unflatten-array-of-arrays",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`unflatten()` must allocate at most 60% of the heap bytes and at most 80% of the heap blocks, and execute at most 85% of the instructions"
+    },
+    {
+      "id": "f2p-unflatten-large-array",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`unflatten()` must allocate at most 60% of the heap bytes and at most 80% of the heap blocks, and execute at most 85% of the instructions"
+    },
+    {
+      "id": "f2p-unflatten-wide-object",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`unflatten()` must allocate at most 60% of the heap bytes and at most 80% of the heap blocks, and execute at most 85% of the instructions"
+    },
+    {
+      "id": "f2p-patch-wide-object",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`patch()` and `patch_inplace()` applying many operations to existing members and elements must allocate at most 50% of the heap blocks and at most 75% of the heap bytes, and execute at most 90% of the instructions"
+    },
+    {
+      "id": "f2p-patch-array",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`patch()` and `patch_inplace()` applying many operations to existing members and elements must allocate at most 50% of the heap blocks and at most 75% of the heap bytes, and execute at most 90% of the instructions"
+    },
+    {
+      "id": "f2p-flatten-wide-object",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`flatten()` of `json` documents and of documents with a custom string type must execute at most 80% of the instructions"
+    },
+    {
+      "id": "f2p-unflatten-long-chain",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`unflatten()` must allocate at most 60% of the heap bytes and at most 80% of the heap blocks, and execute at most 85% of the instructions"
+    },
+    {
+      "id": "f2p-diff-long-chain",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`diff()` must allocate at most 65% of the heap blocks and at most 80% of the heap bytes, and execute at most 90% of the instructions"
+    },
+    {
+      "id": "f2p-patch-ordered-json-records",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "The patch, diff and unflatten limits also hold for `ordered_json` and for documents with a custom string type, and every limit holds in both the multi-header sources and the single-header distribution"
+    },
+    {
+      "id": "f2p-unflatten-peak-heap",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`unflatten()` must not use more peak heap memory than before"
+    },
+    {
+      "id": "p2p-flatten-results-unchanged",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Results must stay exactly as they are: the produced documents, the operations `diff()` emits with their order and paths, and every exception with its id, message and precedence"
+    },
+    {
+      "id": "p2p-unflatten-results-unchanged",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Results must stay exactly as they are: the produced documents, the operations `diff()` emits with their order and paths, and every exception with its id, message and precedence"
+    },
+    {
+      "id": "p2p-diff-results-unchanged",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Results must stay exactly as they are: the produced documents, the operations `diff()` emits with their order and paths, and every exception with its id, message and precedence"
+    },
+    {
+      "id": "p2p-patch-results-and-failure-state",
+      "kind": "PASS_TO_PASS",
+      "requirement": "A failing `patch_inplace()` leaves its target unchanged, and no function modifies its arguments"
+    },
+    {
+      "id": "p2p-round-trips-unchanged",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Results must stay exactly as they are: the produced documents, the operations `diff()` emits with their order and paths, and every exception with its id, message and precedence"
+    },
+    {
+      "id": "p2p-single-header-results-unchanged",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Results must stay exactly as they are: the produced documents, the operations `diff()` emits with their order and paths, and every exception with its id, message and precedence"
+    },
+    {
+      "id": "p2p-repeated-calls-independent",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Repeated calls must not influence one another and must not leave memory allocated"
+    },
+    {
+      "id": "p2p-no-memory-retained",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Repeated calls must not influence one another and must not leave memory allocated"
+    },
+    {
+      "id": "p2p-headers-compile",
+      "kind": "PASS_TO_PASS",
+      "requirement": "The documented behaviour of the public API must remain intact"
+    },
+    {
+      "id": "p2p-public-api-smoke",
+      "kind": "PASS_TO_PASS",
+      "requirement": "The documented behaviour of the public API must remain intact"
+    },
+    {
+      "id": "p2p-upstream-unit-tests",
+      "kind": "PASS_TO_PASS",
+      "requirement": "The documented behaviour of the public API must remain intact"
+    }
+  ]
+}

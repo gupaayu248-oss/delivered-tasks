@@ -1,0 +1,528 @@
+{
+ "task": "originbench/nlohmann_json_pr_5861",
+ "revision": "1.0.0",
+ "scoring": "ctrf-standard (rubric-fractional-v1)",
+ "reward": "0 if any PASS_TO_PASS case fails, otherwise passed FAIL_TO_PASS cases / 35",
+ "grading_input": "/app/include and /app/single_include (only these two directories are inserted into the pristine starter)",
+ "cases": {
+  "FAIL_TO_PASS": 35,
+  "PASS_TO_PASS": 11
+ },
+ "checks": [
+  {
+   "check": "A1",
+   "case": "f2p-patch-inplace-records",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "patch_inplace, records document, many leaf operations: blocks<=50%, bytes<=75%, ir<=90% of the starter"
+  },
+  {
+   "check": "A2",
+   "case": "f2p-patch-inplace-chains",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "patch_inplace, long nesting chains: same ceilings"
+  },
+  {
+   "check": "A3",
+   "case": "f2p-diff-records",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "diff, records document: blocks<=65%, bytes<=80%, ir<=90% of the starter"
+  },
+  {
+   "check": "A4",
+   "case": "f2p-diff-chains",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "diff, long nesting chains: same ceilings"
+  },
+  {
+   "check": "A5",
+   "case": "f2p-unflatten-records",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "unflatten, records document: bytes<=60%, blocks<=80%, ir<=85% of the starter"
+  },
+  {
+   "check": "A6",
+   "case": "f2p-unflatten-chains",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "unflatten, long nesting chains: same ceilings"
+  },
+  {
+   "check": "A7",
+   "case": "f2p-flatten-records",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S5",
+   "solution_parts": [
+    "P4"
+   ],
+   "what": "flatten, records document: ir<=80% of the starter"
+  },
+  {
+   "check": "A8",
+   "case": "f2p-flatten-chains",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S5",
+   "solution_parts": [
+    "P4"
+   ],
+   "what": "flatten, long nesting chains: ir<=80% of the starter"
+  },
+  {
+   "check": "B1",
+   "case": "f2p-patch-ordered-json",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "patch_inplace on ordered_json: patch ceilings"
+  },
+  {
+   "check": "B2",
+   "case": "f2p-patch-custom-string",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "patch_inplace on a document with a custom string type: patch ceilings"
+  },
+  {
+   "check": "B3",
+   "case": "f2p-patch-copying-entry-point",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "patch() (copying entry point) with leaf operations: patch ceilings"
+  },
+  {
+   "check": "B4",
+   "case": "f2p-diff-ordered-json",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "diff on ordered_json: diff ceilings"
+  },
+  {
+   "check": "B5",
+   "case": "f2p-diff-custom-string",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "diff on a document with a custom string type: diff ceilings"
+  },
+  {
+   "check": "B6",
+   "case": "f2p-unflatten-ordered-json",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "unflatten on ordered_json: unflatten ceilings"
+  },
+  {
+   "check": "B7",
+   "case": "f2p-unflatten-custom-string",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "unflatten on a document with a custom string type: unflatten ceilings"
+  },
+  {
+   "check": "B8",
+   "case": "f2p-flatten-custom-string",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P4"
+   ],
+   "what": "flatten on a document with a custom string type: flatten ceiling"
+  },
+  {
+   "check": "B9",
+   "case": "f2p-single-header-patch",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P2",
+    "P5"
+   ],
+   "what": "single header: patch_inplace ceilings"
+  },
+  {
+   "check": "B10",
+   "case": "f2p-single-header-diff",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P3",
+    "P5"
+   ],
+   "what": "single header: diff ceilings"
+  },
+  {
+   "check": "B11",
+   "case": "f2p-single-header-unflatten",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P1",
+    "P5"
+   ],
+   "what": "single header: unflatten ceilings"
+  },
+  {
+   "check": "B12",
+   "case": "f2p-single-header-flatten",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P4",
+    "P5"
+   ],
+   "what": "single header: flatten ceiling"
+  },
+  {
+   "check": "C1",
+   "case": "f2p-diff-reordered-wide-ordered-json",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "diff, wide ordered_json whose members are in the opposite order: diff ceilings"
+  },
+  {
+   "check": "C2",
+   "case": "f2p-diff-large-array",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "diff, large array with changed elements, appended and removed tails: diff ceilings"
+  },
+  {
+   "check": "C3",
+   "case": "f2p-diff-array-of-arrays",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "diff, array of arrays: diff ceilings"
+  },
+  {
+   "check": "C4",
+   "case": "f2p-diff-escaped-keys",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "diff, keys containing / and ~: diff ceilings"
+  },
+  {
+   "check": "C5",
+   "case": "f2p-diff-every-value-changed",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "diff, every value changed: diff ceilings"
+  },
+  {
+   "check": "C6",
+   "case": "f2p-unflatten-array-of-arrays",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "unflatten, array of arrays: unflatten ceilings"
+  },
+  {
+   "check": "C7",
+   "case": "f2p-unflatten-large-array",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "unflatten, large array of numbers and records: unflatten ceilings"
+  },
+  {
+   "check": "C8",
+   "case": "f2p-unflatten-wide-object",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "unflatten, wide flat object: unflatten ceilings"
+  },
+  {
+   "check": "C9",
+   "case": "f2p-patch-wide-object",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "patch_inplace, wide flat object: patch ceilings"
+  },
+  {
+   "check": "C10",
+   "case": "f2p-patch-array",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "patch_inplace, array of numbers and records: patch ceilings"
+  },
+  {
+   "check": "C12",
+   "case": "f2p-flatten-wide-object",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S5",
+   "solution_parts": [
+    "P4"
+   ],
+   "what": "flatten, wide flat object: flatten ceiling"
+  },
+  {
+   "check": "F1",
+   "case": "f2p-unflatten-long-chain",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "unflatten, one long chain (150 levels): unflatten ceilings"
+  },
+  {
+   "check": "F2",
+   "case": "f2p-diff-long-chain",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "diff, one long chain (83 levels) with changes along it: diff ceilings"
+  },
+  {
+   "check": "F3",
+   "case": "f2p-patch-ordered-json-records",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "patch_inplace on ordered_json records, other size: patch ceilings"
+  },
+  {
+   "check": "F5",
+   "case": "f2p-unflatten-peak-heap",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S7",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "peak heap of unflatten does not exceed the base"
+  },
+  {
+   "check": "D1",
+   "case": "p2p-flatten-results-unchanged",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S8",
+   "solution_parts": [
+    "P4"
+   ],
+   "what": "flatten results identical for generated documents (json, ordered_json, custom string type)"
+  },
+  {
+   "check": "D2",
+   "case": "p2p-unflatten-results-unchanged",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S8",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "unflatten results, array/object decisions, exception ids, messages and precedence identical; input unchanged"
+  },
+  {
+   "check": "D3",
+   "case": "p2p-diff-results-unchanged",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S8",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "diff operations, order, paths, prefix argument identical; inputs unchanged; patch(diff) == target"
+  },
+  {
+   "check": "D4",
+   "case": "p2p-patch-results-and-failure-state",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S9",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "patch results for every operation, exception ids/messages/precedence identical; failed patch leaves target and patch unchanged"
+  },
+  {
+   "check": "D5",
+   "case": "p2p-round-trips-unchanged",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S8",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+   ],
+   "what": "diff/patch/flatten/unflatten round trips on generated shapes, forward and backward, key order reversed for ordered_json"
+  },
+  {
+   "check": "D6",
+   "case": "p2p-single-header-results-unchanged",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S8",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "what": "the same semantic probes against the single header"
+  },
+  {
+   "check": "E1",
+   "case": "p2p-repeated-calls-independent",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S10",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "what": "repeated cycles of diff/patch/flatten/unflatten (successful and failing) give identical results"
+  },
+  {
+   "check": "E2",
+   "case": "p2p-no-memory-retained",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S10",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "what": "peak heap does not grow with the number of cycles and nothing is retained at exit"
+  },
+  {
+   "check": "G1",
+   "case": "p2p-headers-compile",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S11",
+   "solution_parts": [],
+   "what": "multi-header sources and single header compile with the probes, offline, original flags"
+  },
+  {
+   "check": "G2",
+   "case": "p2p-public-api-smoke",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S11",
+   "solution_parts": [],
+   "what": "public-interface smoke gate (documented flatten/unflatten/diff/patch behaviour) passes for both header distributions"
+  },
+  {
+   "check": "G3",
+   "case": "p2p-upstream-unit-tests",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S11",
+   "solution_parts": [],
+   "what": "the repository's own doctest unit tests for these functions (unit-json_patch, unit-json_pointer, unit-diagnostics, unit-ordered_json, unit-alt-string), built from the pristine test sources against the submitted multi-header sources, pass at exact per-file test-case and assertion counts"
+  }
+ ]
+}

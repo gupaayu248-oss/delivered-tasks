@@ -1,0 +1,415 @@
+{
+ "task": "originbench/facebook_zstd_pr_4993",
+ "revision": "1.0.0",
+ "scoring": "ctrf-standard (rubric-fractional-v1)",
+ "reward": "0 if any PASS_TO_PASS case fails, otherwise passed FAIL_TO_PASS cases / 16",
+ "grading_input": "/app/lib /app/programs /app/tests",
+ "cases": {
+  "FAIL_TO_PASS": 16,
+  "PASS_TO_PASS": 16
+ },
+ "checks": [
+  {
+   "check": "G1",
+   "case": "p2p-repo-benchmark-builds",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S7",
+   "solution_parts": [],
+   "what": "regular repository benchmark builds with its own build file"
+  },
+  {
+   "check": "G2",
+   "case": "p2p-repo-benchmark-runs",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S7",
+   "solution_parts": [],
+   "what": "regular repository benchmark runs one scenario"
+  },
+  {
+   "check": "D1",
+   "case": "p2p-repo-scenario-list",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S7",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "regular repository build keeps its full scenario list"
+  },
+  {
+   "check": "A1",
+   "case": "p2p-package-assembles",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "packaging script's copy steps all succeed (sources exist, destination directories exist)"
+  },
+  {
+   "check": "A2",
+   "case": "p2p-package-layout-intact",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "documented package layout outside the example directory is intact"
+  },
+  {
+   "check": "A3",
+   "case": "f2p-package-example-builds",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "what": "packaged example builds with its own build file outside the source tree under a minimal environment"
+  },
+  {
+   "check": "A4",
+   "case": "f2p-package-zero-diagnostics",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P2",
+    "P3"
+   ],
+   "what": "packaged example builds with zero compiler diagnostics under the strict flags"
+  },
+  {
+   "check": "B1",
+   "case": "f2p-static-flavour-builds-alone",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "what": "static-library binary builds alone from a clean package copy"
+  },
+  {
+   "check": "B2",
+   "case": "f2p-dynamic-flavour-builds-alone",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "what": "dynamic-library binary builds alone from a clean package copy"
+  },
+  {
+   "check": "B3",
+   "case": "f2p-dynamic-flavour-links-dll",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P2",
+    "P3"
+   ],
+   "what": "dynamic binary is a real dynamically linked ELF importing the library API"
+  },
+  {
+   "check": "B4",
+   "case": "f2p-static-flavour-embeds-library",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "static binary embeds the library and has no dll dependency"
+  },
+  {
+   "check": "B5",
+   "case": "f2p-debug-profile-clean",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P2",
+    "P3"
+   ],
+   "what": "unoptimised debug-style profile builds without diagnostics"
+  },
+  {
+   "check": "B6",
+   "case": "f2p-ndebug-profile-clean",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P2",
+    "P3"
+   ],
+   "what": "optimised NDEBUG profile builds without diagnostics under -Werror"
+  },
+  {
+   "check": "C1",
+   "case": "p2p-consumer-links-static-library",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "clean-room consumer links the static package library"
+  },
+  {
+   "check": "C2",
+   "case": "p2p-consumer-links-dll",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "clean-room consumer links the packaged dll"
+  },
+  {
+   "check": "C3",
+   "case": "f2p-static-flavour-runs-correctly",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "what": "packaged static-flavour benchmark runs nine argument/input scenarios (synthetic and file inputs, levels, bad arguments) with the expected per-scenario results"
+  },
+  {
+   "check": "C4",
+   "case": "f2p-dynamic-flavour-runs-correctly",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "what": "packaged dynamic-flavour benchmark runs the same nine scenarios through the packaged dll with identical results"
+  },
+  {
+   "check": "D2",
+   "case": "f2p-exact-exported-scenarios",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "each packaged binary, run over all its scenarios, reports exactly the 18 regular-benchmark scenarios that use only exported functions (tests/probes/required_scenarios.txt)"
+  },
+  {
+   "check": "D3",
+   "case": "p2p-dll-exports-unchanged",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "dll export surface unchanged"
+  },
+  {
+   "check": "D4",
+   "case": "p2p-no-outside-header-dirs",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P1",
+    "P2"
+   ],
+   "what": "package build reaches no header directory outside the package"
+  },
+  {
+   "check": "D5",
+   "case": "f2p-strict-flags-kept",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "effective compile flags keep the strict set and add no suppression"
+  },
+  {
+   "check": "E1",
+   "case": "p2p-reassembly-stable",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "re-running the package assembly over an existing package tree is stable"
+  },
+  {
+   "check": "E2",
+   "case": "f2p-relocated-parallel-build",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "relocated package builds in parallel from clean"
+  },
+  {
+   "check": "E3",
+   "case": "f2p-clean-then-rebuild",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "clean then rebuild in place works and keeps all sources"
+  },
+  {
+   "check": "E4",
+   "case": "f2p-incremental-rebuilds",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "touching any source or header a target uses rebuilds that target (incremental dependency graph)"
+  },
+  {
+   "check": "F1",
+   "case": "p2p-vs-sources-in-package",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S5",
+   "solution_parts": [
+    "P4"
+   ],
+   "what": "every source named by the Visual Studio project exists in the package"
+  },
+  {
+   "check": "F2",
+   "case": "f2p-vs-headers-resolve",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S5",
+   "solution_parts": [
+    "P4"
+   ],
+   "what": "all four project configurations resolve every header"
+  },
+  {
+   "check": "F3",
+   "case": "p2p-vs-make-source-parity",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S5",
+   "solution_parts": [
+    "P2",
+    "P4"
+   ],
+   "what": "Visual Studio source set equals the make source set and contains the program entry point"
+  },
+  {
+   "check": "F4",
+   "case": "p2p-no-new-suppressions",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P2"
+   ],
+   "what": "no added or changed regular text file (any name or extension) gains diagnostic-suppression tokens versus the pristine tree (root inspection; binary files skipped)"
+  },
+  {
+   "check": "F5",
+   "case": "p2p-shipped-files-and-logic-kept",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "package keeps shipping every previously shipped file; build-specific copy steps and non-copy statements preserved; copy steps read in both `copy` and `call :copyFile` forms (order-independent)"
+  },
+  {
+   "check": "F6",
+   "case": "p2p-vs-diagnostic-policy-kept",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P4"
+   ],
+   "what": "Visual Studio project XML: per-configuration and per-item diagnostic policy (WarningLevel, TreatWarningAsError, DisableSpecificWarnings) and the four ZSTD_DLL_IMPORT/WIN32 definition sets unchanged as sets; conflicting duplicates fail"
+  },
+  {
+   "check": "F7",
+   "case": "p2p-vs-project-structure-resolves",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S5",
+   "solution_parts": [
+    "P4"
+   ],
+   "what": "Visual Studio project and solution load: imports, listed files and projects resolve, all four configurations defined"
+  },
+  {
+   "check": "H3",
+   "case": "f2p-static-flavour-runs-correctly",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "what": "static benchmark reports the pristine benchmark sizes on random inputs"
+  },
+  {
+   "check": "H4",
+   "case": "f2p-dynamic-flavour-runs-correctly",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "what": "dynamic benchmark reports the pristine benchmark sizes on random inputs"
+  },
+  {
+   "check": "H5",
+   "case": "f2p-exact-exported-scenarios",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P3"
+   ],
+   "what": "every exported scenario reports the pristine size on a random input"
+  }
+ ],
+ "notes": "Converted from the Debugging-and-Repair pipeline task (binary reward, same-image grader) to standard CTRF with a separate verifier. Check ids are the DR ids; instruction_sentence ids S1..S7 are the paragraphs of instruction.md (see Author.md section 5)."
+}

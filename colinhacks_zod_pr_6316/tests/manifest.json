@@ -1,0 +1,333 @@
+{
+ "task": "originbench/colinhacks_zod_pr_6316",
+ "revision": "1.0.0",
+ "scoring": "ctrf-standard (rubric-fractional-v1)",
+ "reward": "0 if any PASS_TO_PASS case fails, otherwise passed FAIL_TO_PASS cases / 15",
+ "grading_input": "runtime files of /app/packages/zod/src only (files under tests/ folders and *.test.ts ignored), run inside the pristine starter repository at /opt/zod-base with the vendored toolchain at /opt/vendor/node_modules",
+ "cases": {
+  "FAIL_TO_PASS": 15,
+  "PASS_TO_PASS": 12
+ },
+ "checks": [
+  {
+   "check": "A1",
+   "case": "f2p-safeparse-construction",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "classic safeParse at four sizes: no message rendering and no issue-payload reads during construction; message text unchanged"
+  },
+  {
+   "check": "A2",
+   "case": "f2p-fresh-error-own-properties",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P2",
+    "P3",
+    "P5"
+   ],
+   "what": "fresh error has at most five own properties, helpers still visible, enumerable keys unchanged"
+  },
+  {
+   "check": "A3",
+   "case": "f2p-throwing-parse-construction",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "what": "throwing parse: no rendering at throw time, at most five own properties, stack header still carries the message"
+  },
+  {
+   "check": "A4",
+   "case": "f2p-message-rendered-once",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "reading message/string form many ways renders exactly once per error and reads each payload once"
+  },
+  {
+   "check": "B1",
+   "case": "f2p-async-parse-construction",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "what": "parseAsync / safeParseAsync: no rendering during construction, at most five own properties"
+  },
+  {
+   "check": "B2",
+   "case": "f2p-mini-construction",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1",
+    "P2"
+   ],
+   "what": "zod/mini parse and safeParse errors"
+  },
+  {
+   "check": "B3",
+   "case": "f2p-direct-construction",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "what": "errors constructed directly from issue lists (classic, real, core variants)"
+  },
+  {
+   "check": "B4",
+   "case": "f2p-encode-decode-construction",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "what": "encode/decode families, sync, async, safe and throwing"
+  },
+  {
+   "check": "B5",
+   "case": "f2p-schema-method-construction",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "what": "schema-method entry points (parse, safeParse, async, decode, safeEncode)"
+  },
+  {
+   "check": "F2",
+   "case": "f2p-object-schema-construction",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S1",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "object schemas at odd and prime sizes: no construction work, five own properties"
+  },
+  {
+   "check": "C1",
+   "case": "f2p-add-issue-one-at-a-time",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P1",
+    "P4"
+   ],
+   "what": "adding issues one at a time then reading: work grows at most 1.5x the issue count growth"
+  },
+  {
+   "check": "C2",
+   "case": "f2p-add-issues-in-batches",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P1",
+    "P4"
+   ],
+   "what": "adding issues in batches to an error that already holds issues"
+  },
+  {
+   "check": "C3",
+   "case": "f2p-add-issue-after-read",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S3",
+   "solution_parts": [
+    "P1",
+    "P4"
+   ],
+   "what": "adding issues after the message was already read (cached rendering must be dropped, not re-rendered per addition)"
+  },
+  {
+   "check": "D1",
+   "case": "f2p-helpers-never-render",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P1",
+    "P4"
+   ],
+   "what": "issues, name, isEmpty, format, flatten, addIssue(s) and the error utilities never render the message; results unchanged"
+  },
+  {
+   "check": "E2",
+   "case": "f2p-minimal-renders-across-cycles",
+   "kind": "FAIL_TO_PASS",
+   "starter": "fail",
+   "instruction_sentence": "S2",
+   "solution_parts": [
+    "P1",
+    "P4"
+   ],
+   "what": "three identical full cycles render the exact minimal number of times"
+  },
+  {
+   "check": "G1",
+   "case": "p2p-sources-load",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S1",
+   "solution_parts": [],
+   "what": "candidate sources load through tsx and the public entry points (safeParse, zod/mini safeParse, ZodError) exist"
+  },
+  {
+   "check": "A5",
+   "case": "p2p-message-text-unchanged",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S7",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "message text identical across a corpus of schemas and parse contexts"
+  },
+  {
+   "check": "A6",
+   "case": "p2p-error-shape-unchanged",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S7",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "what": "keys, JSON form, spread, name, instanceof and string form identical for every error class"
+  },
+  {
+   "check": "D2",
+   "case": "p2p-foreign-objects-untouched",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S5",
+   "solution_parts": [
+    "P5"
+   ],
+   "what": "init on plain, null-prototype, native Error and unrelated-class objects leaves shared prototypes and siblings untouched, helpers still work on the object"
+  },
+  {
+   "check": "D3",
+   "case": "p2p-detached-helpers",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S7",
+   "solution_parts": [
+    "P3",
+    "P4"
+   ],
+   "what": "detached helpers, stable identity, live issue list, isEmpty and message after additions"
+  },
+  {
+   "check": "D4",
+   "case": "p2p-assigned-message",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S7",
+   "solution_parts": [
+    "P1"
+   ],
+   "what": "assigned message overrides, is never re-rendered, string form follows"
+  },
+  {
+   "check": "D5",
+   "case": "p2p-subclass-helpers",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S4",
+   "solution_parts": [
+    "P3",
+    "P5"
+   ],
+   "what": "subclass of ZodError: helpers, own keys, additions, sibling instances"
+  },
+  {
+   "check": "E1",
+   "case": "p2p-instances-independent",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S7",
+   "solution_parts": [
+    "P1",
+    "P3"
+   ],
+   "what": "interleaved reads and detached helpers over several errors never leak across instances"
+  },
+  {
+   "check": "E3",
+   "case": "p2p-errors-collectable",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S6",
+   "solution_parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "what": "dropped errors and their issue lists are garbage collected"
+  },
+  {
+   "check": "F1",
+   "case": "p2p-generated-corpus-unchanged",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S7",
+   "solution_parts": [
+    "P1",
+    "P4"
+   ],
+   "what": "generated corpus with unicode, bigint and odd keys; additions after construction"
+  },
+  {
+   "check": "F3",
+   "case": "p2p-same-length-errors-independent",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S7",
+   "solution_parts": [
+    "P1",
+    "P4"
+   ],
+   "what": "same-length different-content errors and repeated parses stay independent"
+  },
+  {
+   "check": "G2",
+   "case": "p2p-upstream-regressions",
+   "kind": "PASS_TO_PASS",
+   "starter": "pass",
+   "instruction_sentence": "S7",
+   "solution_parts": [],
+   "what": "upstream regression gate: every test file of packages/zod/src (pristine copies; 165 files, 3 left out because they import unvendored packages) under a grader-side vitest config, exactly 1863 passed, 0 failed, 0 skipped"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+wiped 0 build/staging path(s)
+=== root_checks.py (inspection of the prepared tree, before any candidate code runs)
+{"changed_text_files_scanned": 4, "check_id": "F4", "files_with_new_suppressions": 0, "first": [], "status": "ok"}
+{"build_logic_preserved": true, "check_id": "F5", "dropped_package_files": 0, "first_dropped": [], "status": "ok"}
+{"check_id": "F6", "import_defs_unchanged": true, "policy_unchanged": true, "status": "ok"}
+=== runner_entry.sh (user runner, env -i, total limit 1500 s)
+runner_entry.sh exit code: 0
+--- runner stderr (last 60 lines)
+D2 lib: reported 18; missing []; extra []
+D2 dll: reported 18; missing []; extra []
+=== checks
+G1 PASS
+G2 PASS
+A1 PASS
+A2 PASS
+A3 PASS
+A4 PASS
+B1 PASS
+B2 PASS
+B3 PASS
+B4 PASS
+B5 PASS
+B6 PASS
+C1 PASS
+C2 PASS
+C3 PASS
+C4 PASS
+D1 PASS
+D2 PASS
+D3 PASS
+D4 PASS
+D5 PASS
+E1 PASS
+E2 PASS
+E3 PASS
+E4 PASS
+F1 PASS
+F2 PASS
+F3 PASS
+F4 PASS
+F5 PASS
+F6 PASS
+F7 PASS
+H3 PASS
+H4 PASS
+H5 PASS
+CASE f2p-package-example-builds passed
+CASE f2p-package-zero-diagnostics passed
+CASE f2p-static-flavour-builds-alone passed
+CASE f2p-dynamic-flavour-builds-alone passed
+CASE f2p-dynamic-flavour-links-dll passed
+CASE f2p-static-flavour-embeds-library passed
+CASE f2p-debug-profile-clean passed
+CASE f2p-ndebug-profile-clean passed
+CASE f2p-static-flavour-runs-correctly passed
+CASE f2p-dynamic-flavour-runs-correctly passed
+CASE f2p-exact-exported-scenarios passed
+CASE f2p-strict-flags-kept passed
+CASE f2p-relocated-parallel-build passed
+CASE f2p-clean-then-rebuild passed
+CASE f2p-incremental-rebuilds passed
+CASE f2p-vs-headers-resolve passed
+CASE p2p-repo-benchmark-builds passed
+CASE p2p-repo-benchmark-runs passed
+CASE p2p-repo-scenario-list passed
+CASE p2p-package-assembles passed
+CASE p2p-package-layout-intact passed
+CASE p2p-consumer-links-static-library passed
+CASE p2p-consumer-links-dll passed
+CASE p2p-dll-exports-unchanged passed
+CASE p2p-no-outside-header-dirs passed
+CASE p2p-reassembly-stable passed
+CASE p2p-vs-sources-in-package passed
+CASE p2p-vs-make-source-parity passed
+CASE p2p-no-new-suppressions passed
+CASE p2p-shipped-files-and-logic-kept passed
+CASE p2p-vs-diagnostic-policy-kept passed
+CASE p2p-vs-project-structure-resolves passed
+REWARD 1 (FAIL_TO_PASS 16/16, PASS_TO_PASS failures 0)

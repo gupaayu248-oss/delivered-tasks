@@ -1,0 +1,44 @@
+{
+  "task": "originbench/vitest_dev_vitest_pr_11750",
+  "revision": "1.0.0",
+  "date": "2026-12-29",
+  "method": "both images built from this package with --network none; only /app/packages/vitest/src and /app/packages/utils/src and /app/packages/web-worker/src transferred to the separate verifier",
+  "runs": [
+    {
+      "run": "oracle/run_1",
+      "reward": 1.0,
+      "cases": 24,
+      "passed": 24,
+      "failed": []
+    },
+    {
+      "run": "nop/run_1",
+      "reward": 0.0,
+      "cases": 24,
+      "passed": 3,
+      "failed": [
+        "f2p-threads-pool-no-inline-map",
+        "f2p-forks-pool-no-inline-map",
+        "f2p-vmthreads-pool-no-inline-map",
+        "f2p-vmforks-pool-no-inline-map",
+        "f2p-larger-transformed-source",
+        "f2p-shuffled-module-graph",
+        "f2p-prime-size-dependency",
+        "f2p-shuffled-power-of-two-dependency",
+        "f2p-warm-dependency-threads",
+        "f2p-warm-dependency-forks",
+        "f2p-in-process-server-runner",
+        "f2p-cached-dependency-reload",
+        "f2p-cache-initial-load",
+        "f2p-cache-repeat-load",
+        "f2p-rehydrated-graph-map",
+        "f2p-ordinary-after-debugger-closes",
+        "f2p-mapped-error-parity",
+        "f2p-retry-after-missing-import",
+        "f2p-marker-like-source-text",
+        "f2p-edit-first-cycle",
+        "f2p-edit-second-cycle"
+      ]
+    }
+  ]
+}

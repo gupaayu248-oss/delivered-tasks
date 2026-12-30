@@ -1,0 +1,794 @@
+{
+  "checks": {
+    "G1": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        }
+      ]
+    },
+    "G2": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "passed",
+          "op": "eq",
+          "value": 367
+        },
+        {
+          "field": "failed",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "pending",
+          "op": "eq",
+          "value": 23
+        },
+        {
+          "field": "todo",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "total",
+          "op": "eq",
+          "value": 390
+        }
+      ]
+    },
+    "A1": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.si",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.gi",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.sc",
+          "op": "le",
+          "value": 4343
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:d5d0edc8ac0be9934a914e2c5f97f32d87e4ad2ac36be696ec5f0931c4166de6"
+        },
+        {
+          "field": "counters.sc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "A2": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.si",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.gi",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.sc",
+          "op": "le",
+          "value": 4701
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:d5d0edc8ac0be9934a914e2c5f97f32d87e4ad2ac36be696ec5f0931c4166de6"
+        },
+        {
+          "field": "counters.sc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "A3": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.si",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.gi",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.sc",
+          "op": "le",
+          "value": 4343
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:d5d0edc8ac0be9934a914e2c5f97f32d87e4ad2ac36be696ec5f0931c4166de6"
+        },
+        {
+          "field": "counters.sc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "A4": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.si",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.gi",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.sc",
+          "op": "le",
+          "value": 4701
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:d5d0edc8ac0be9934a914e2c5f97f32d87e4ad2ac36be696ec5f0931c4166de6"
+        },
+        {
+          "field": "counters.sc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "A5": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.si",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.gi",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.sc",
+          "op": "le",
+          "value": 4343
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:bd03cf88f92adc097415349495e08c6728428e0b31ea5291743c7c022921adbf"
+        },
+        {
+          "field": "counters.sc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "C1": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.si",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.gi",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.sc",
+          "op": "le",
+          "value": 4344
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:b54a5e0bc9fcf9573bf54046c9d7d3dc6ea65305fee1c0ddb7bdd9dc68b671e4"
+        },
+        {
+          "field": "counters.sc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "B1": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.di",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.dc",
+          "op": "le",
+          "value": 2466
+        },
+        {
+          "field": "counters.dms",
+          "op": "ge",
+          "value": 1
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:d5d0edc8ac0be9934a914e2c5f97f32d87e4ad2ac36be696ec5f0931c4166de6"
+        },
+        {
+          "field": "counters.dc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "B2": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.di",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.dc",
+          "op": "le",
+          "value": 2695
+        },
+        {
+          "field": "counters.dms",
+          "op": "ge",
+          "value": 1
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:d5d0edc8ac0be9934a914e2c5f97f32d87e4ad2ac36be696ec5f0931c4166de6"
+        },
+        {
+          "field": "counters.dc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "B3": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.di",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.dms",
+          "op": "ge",
+          "value": 1
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:fded118ae22336f53435a95d95e3cfae68550e557894f5aaeb520c50a755fc66"
+        },
+        {
+          "field": "counters.dc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "B4": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.svi",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.sv",
+          "op": "eq",
+          "value": 17
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:d5d0edc8ac0be9934a914e2c5f97f32d87e4ad2ac36be696ec5f0931c4166de6"
+        }
+      ]
+    },
+    "C2": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.di",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.dc",
+          "op": "le",
+          "value": 4250
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:bd03cf88f92adc097415349495e08c6728428e0b31ea5291743c7c022921adbf"
+        },
+        {
+          "field": "counters.dc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "C3": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.di",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.dc",
+          "op": "le",
+          "value": 8449
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:b54a5e0bc9fcf9573bf54046c9d7d3dc6ea65305fee1c0ddb7bdd9dc68b671e4"
+        },
+        {
+          "field": "counters.dc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "D1": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.si",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "error_kind",
+          "op": "eq",
+          "value": "Error"
+        },
+        {
+          "field": "error_message",
+          "op": "eq",
+          "value": "probe-failure"
+        },
+        {
+          "field": "frame.line",
+          "op": "eq",
+          "value": 39
+        },
+        {
+          "field": "frame.column",
+          "op": "eq",
+          "value": 38
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:17aa58e2910dbd63f7a0feb27b3de79b95c46990768a71046fa012a1139ebc38"
+        },
+        {
+          "field": "counters.sc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "D3": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "error_kind",
+          "op": "eq",
+          "value": "Error"
+        },
+        {
+          "field": "error_message",
+          "op": "eq",
+          "value": "Cannot find module './missing' imported from <root>/module.test.ts"
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": null
+        }
+      ]
+    },
+    "D4": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "error_kind",
+          "op": "eq",
+          "value": null
+        },
+        {
+          "field": "counters.si",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:31a93ff0b9fee9d82f91c1989e3a410310d59af5c8c49f315a9dc4175edc3199"
+        },
+        {
+          "field": "counters.sc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "E1": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.si",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.di",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.ms",
+          "op": "ge",
+          "value": 1
+        },
+        {
+          "field": "counters.dms",
+          "op": "ge",
+          "value": 1
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:fded118ae22336f53435a95d95e3cfae68550e557894f5aaeb520c50a755fc66"
+        },
+        {
+          "field": "counters.sc",
+          "op": "gt",
+          "value": 0
+        },
+        {
+          "field": "counters.dc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "E2": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.si",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.di",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:fded118ae22336f53435a95d95e3cfae68550e557894f5aaeb520c50a755fc66"
+        },
+        {
+          "field": "counters.sc",
+          "op": "gt",
+          "value": 0
+        },
+        {
+          "field": "counters.dc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "E3": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.gi",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.ms",
+          "op": "ge",
+          "value": 1
+        },
+        {
+          "field": "counters.dms",
+          "op": "ge",
+          "value": 1
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:fded118ae22336f53435a95d95e3cfae68550e557894f5aaeb520c50a755fc66"
+        }
+      ]
+    },
+    "E4": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.si",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "frame.line",
+          "op": "eq",
+          "value": 39
+        },
+        {
+          "field": "frame.column",
+          "op": "eq",
+          "value": 38
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:5903d4ee3de2152fe13a97ee08927ba085c99642e936f8b534395a739fc0237a"
+        },
+        {
+          "field": "counters.sc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "E5": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.si",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "frame.line",
+          "op": "eq",
+          "value": 41
+        },
+        {
+          "field": "frame.column",
+          "op": "eq",
+          "value": 7
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:5903d4ee3de2152fe13a97ee08927ba085c99642e936f8b534395a739fc0237a"
+        },
+        {
+          "field": "counters.sc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "F1": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.sm",
+          "op": "gt",
+          "value": 0
+        },
+        {
+          "field": "counters.mv",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "counters.si",
+          "op": "gt",
+          "value": 0
+        },
+        {
+          "field": "counters.ms",
+          "op": "ge",
+          "value": 1
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:17aa58e2910dbd63f7a0feb27b3de79b95c46990768a71046fa012a1139ebc38"
+        },
+        {
+          "field": "counters.sc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "F2": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.si",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "counters.sm",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:fded118ae22336f53435a95d95e3cfae68550e557894f5aaeb520c50a755fc66"
+        },
+        {
+          "field": "counters.sc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "F3": {
+      "assert": [
+        {
+          "field": "status",
+          "op": "eq",
+          "value": "ok"
+        },
+        {
+          "field": "counters.di",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "digest",
+          "op": "eq",
+          "value": "sha256:17aa58e2910dbd63f7a0feb27b3de79b95c46990768a71046fa012a1139ebc38"
+        },
+        {
+          "field": "counters.dc",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    }
+  }
+}

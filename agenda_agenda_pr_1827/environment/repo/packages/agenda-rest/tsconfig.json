@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "composite": true
+  },
+  "references": [
+    { "path": "../agenda" },
+    { "path": "../mongo-backend" }
+  ],
+  "exclude": ["node_modules", "dist", "test"],
+  "include": ["./src"]
+}

@@ -1,0 +1,120 @@
+{
+  "schema": "requirements-v1",
+  "cases": [
+    {
+      "id": "f2p-start-loss-is-a-skip",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "The processor treats this as a skip: no handler, persistent change or log, lifecycle/progress/retry publication, retry, or Agenda error."
+    },
+    {
+      "id": "f2p-start-loss-restores-and-rejects",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "If that write returns `false`, restore all locally changed start fields and reject with `JobLockLostError`."
+    },
+    {
+      "id": "f2p-start-renews-generation",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "`Job.run()` must renew a processor-owned generation as its start write, advancing it even within one clock millisecond."
+    },
+    {
+      "id": "f2p-touch-chained-generations",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Apply `touch()` calls in invocation order, including unawaited calls, and advance ownership after every accepted write."
+    },
+    {
+      "id": "f2p-touch-false-rolls-back",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "On `false`, restore local lock/progress, publish nothing, and reject with `JobLockLostError`."
+    },
+    {
+      "id": "f2p-lock-lost-error-shape",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Its name is `JobLockLostError`; its message includes the job name, id, and `lost its lock`."
+    },
+    {
+      "id": "f2p-stale-completion-writes-nothing",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "On mismatch, write nothing, preserve the takeover record, do not remove the job"
+    },
+    {
+      "id": "f2p-shutdown-preserves-takeover",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Every unstarted release, including late acquisition, limit rejection, and far-future dequeue, must preserve a takeover and finish before shutdown resolves or disconnects."
+    },
+    {
+      "id": "f2p-mongo-exact-millisecond-match",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "With an expected lock, atomically write state only on an exact JavaScript-millisecond match."
+    },
+    {
+      "id": "f2p-mongo-false-without-change",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Return `true` on a write; return `false` without changing fields for a missing, unlocked, or differently locked job."
+    },
+    {
+      "id": "f2p-postgres-conditional-save",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "including PostgreSQL sub-millisecond values"
+    },
+    {
+      "id": "f2p-redis-conditional-save",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "MongoDB, PostgreSQL, and Redis must implement this"
+    },
+    {
+      "id": "p2p-touch-progress-values",
+      "kind": "PASS_TO_PASS",
+      "requirement": "A bare touch preserves progress; zero is a value."
+    },
+    {
+      "id": "p2p-progress-after-success",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Commit local state and publish progress only after success."
+    },
+    {
+      "id": "p2p-cancel-and-repository-errors",
+      "kind": "PASS_TO_PASS",
+      "requirement": "A canceled job performs no write and keeps its cancellation error. Repository errors propagate unchanged."
+    },
+    {
+      "id": "p2p-once-only-lifecycle-events",
+      "kind": "PASS_TO_PASS",
+      "requirement": "retain existing once-only handler lifecycle events"
+    },
+    {
+      "id": "p2p-touches-settle-first",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Touches invoked before final persistence must settle first."
+    },
+    {
+      "id": "p2p-matching-completion",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Matching, forked-child, retry, and remove-on-complete behavior remains compatible."
+    },
+    {
+      "id": "p2p-shutdown-starts-nothing",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Once `stop()` or `drain()` begins, no prefetched handler may start."
+    },
+    {
+      "id": "p2p-legacy-and-unlocked",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Legacy `undefined` commits the local update."
+    },
+    {
+      "id": "p2p-mongo-unconditional-and-errors",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Omission stays unconditional. Preserve existing missing-job and `without job ID` errors."
+    },
+    {
+      "id": "p2p-build-and-types",
+      "kind": "PASS_TO_PASS",
+      "requirement": "custom-repository type compatibility"
+    },
+    {
+      "id": "p2p-upstream-regressions",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Preserve drain results, counters, ordering, limits, timers, notifications, connection ownership, direct unlocked behavior, unconditional saves"
+    }
+  ]
+}

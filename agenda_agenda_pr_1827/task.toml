@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = ["/app/packages/agenda/src", "/app/packages/mongo-backend/src", "/app/packages/postgres-backend/src", "/app/packages/redis-backend/src"]
+
+[task]
+name = "originbench/agenda_agenda_pr_1827"
+version = "1.0.0"
+description = "Stop stale Agenda workers from changing a recovered job: treat lockedAt as an ownership generation, add a compare-and-set saveJobState to the MongoDB, PostgreSQL and Redis repositories, order touch() writes, and release prefetched jobs on stop/drain without clearing a takeover (TypeScript)."
+authors = [{ name = "Ayush Gupta" }]
+keywords = ["typescript", "job-scheduler", "distributed-locking", "compare-and-set", "shutdown", "mongodb", "postgresql", "redis"]
+
+[metadata]
+language = "TypeScript"
+framework = "Node.js 24 (pnpm 10, TypeScript 7, vitest) with MongoDB 7, PostgreSQL 18 and Redis 7.4"
+workflow = "Concurrency and synchronization debugging"
+domain = "Software engineering"
+subdomain = "Scheduling and automation infrastructure"
+origin = "repository"
+repository = "https://github.com/agenda/agenda"
+issue = "https://github.com/agenda/agenda/pull/1827"
+base_commit = "2b51bbe6f46ec4f65e3cc44c004f91eab680c996"
+expert_minutes = 300
+agent_tools = ["bash", "node", "pnpm", "psql", "redis-server", "mongod"]
+verifier_tools = ["bash", "node", "pnpm", "psql", "redis-server", "mongod"]
+
+[agent]
+timeout_sec = 2400
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 2400
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "no-network"

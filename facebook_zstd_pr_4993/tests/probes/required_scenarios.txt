@@ -1,0 +1,18 @@
+compress
+decompress
+compress_freshCCtx
+decompressDCtx
+compressContinue
+compressContinue_extDict
+decompressContinue
+compressStream
+compressStream_freshCCtx
+decompressStream
+compress2
+compressStream2, end
+compressStream2, end & short
+compressStream2, continue
+compressStream2, -T2, continue
+compressStream2, -T2, end
+compressSequences
+compressSequencesAndLiterals

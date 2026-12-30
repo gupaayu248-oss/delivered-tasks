@@ -1,0 +1,101 @@
+submitted runtime files placed: 116
+=== runner_entry.sh (user runner, env -i, total limit 2000 s)
+runner_entry.sh exit code: 0
+--- runner stderr (last 60 lines)
+    at <anonymous> (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:291:7)
+check B3 failed: Error: message was produced before it was read
+    at lateRead (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:62:40)
+    at check (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:86:23)
+    at <anonymous> (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:315:7)
+check B4 failed: Error: message was produced before it was read
+    at lateRead (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:62:40)
+    at check (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:86:23)
+    at <anonymous> (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:341:7)
+check B5 failed: Error: message was produced before it was read
+    at lateRead (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:62:40)
+    at check (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:86:23)
+    at <anonymous> (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:386:7)
+check C1 failed: Error: message was produced before it was read
+    at lateRead (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:62:40)
+    at check (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:86:23)
+    at scaling (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:434:9)
+    at <anonymous> (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:455:7)
+check C2 failed: Error: message was produced before it was read
+    at lateRead (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:62:40)
+    at check (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:86:23)
+    at scaling (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:434:9)
+    at <anonymous> (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:456:7)
+check C3 failed: Error: message was produced before it was read
+    at lateRead (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:62:40)
+    at check (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:86:23)
+    at scaling (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:434:9)
+    at <anonymous> (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:457:7)
+check D1 failed: Error: message was produced before it was read
+    at lateRead (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:62:40)
+    at check (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:86:23)
+    at <anonymous> (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:460:7)
+check E2 failed: Error: message was produced before it was read
+    at lateRead (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:62:40)
+    at check (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:86:23)
+    at <anonymous> (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:548:7)
+check F2 failed: Error: message was produced before it was read
+    at lateRead (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:62:40)
+    at check (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:86:23)
+    at <anonymous> (/var/tmp/grade-xuOrp8/harness/probes/probe.mts:616:7)
+JSON report written to /var/tmp/grade-xuOrp8/out/gate.json
+=== checks
+G1 PASS
+G2 PASS
+A1 FAIL status == 'ok' (got 'error'); counters.construct_renders missing; counters.construct_touches missing
+A2 FAIL status == 'ok' (got 'error'); counters.own_max missing; counters.helpers_visible missing
+A3 FAIL status == 'ok' (got 'error'); counters.construct_renders missing; counters.construct_touches missing
+A4 FAIL status == 'ok' (got 'error'); counters.read_renders missing; counters.read_touches missing
+A5 PASS
+A6 PASS
+B1 FAIL status == 'ok' (got 'error'); counters.construct_renders missing; counters.construct_touches missing
+B2 FAIL status == 'ok' (got 'error'); counters.construct_renders missing; counters.construct_touches missing
+B3 FAIL status == 'ok' (got 'error'); counters.construct_renders missing; counters.construct_touches missing
+F2 FAIL status == 'ok' (got 'error'); counters.construct_renders missing; counters.construct_touches missing
+B4 FAIL status == 'ok' (got 'error'); counters.construct_renders missing; counters.construct_touches missing
+B5 FAIL status == 'ok' (got 'error'); counters.construct_renders missing; counters.construct_touches missing
+C1 FAIL status == 'ok' (got 'error'); counters.touches_hi0 missing; counters.touches_hi1 missing
+C2 FAIL status == 'ok' (got 'error'); counters.touches_hi0 missing; counters.touches_hi1 missing
+C3 FAIL status == 'ok' (got 'error'); counters.touches_hi0 missing; counters.touches_hi1 missing
+D1 FAIL status == 'ok' (got 'error'); counters.renders missing; counters.touches missing
+D2 PASS
+D3 PASS
+D4 PASS
+D5 PASS
+E1 PASS
+E2 FAIL status == 'ok' (got 'error'); counters.renders_total missing; counters.rounds_equal missing
+E3 PASS
+F1 PASS
+F3 PASS
+CASE f2p-safeparse-construction failed
+CASE f2p-fresh-error-own-properties failed
+CASE f2p-throwing-parse-construction failed
+CASE f2p-message-rendered-once failed
+CASE f2p-async-parse-construction failed
+CASE f2p-mini-construction failed
+CASE f2p-direct-construction failed
+CASE f2p-encode-decode-construction failed
+CASE f2p-schema-method-construction failed
+CASE f2p-object-schema-construction failed
+CASE f2p-add-issue-one-at-a-time failed
+CASE f2p-add-issues-in-batches failed
+CASE f2p-add-issue-after-read failed
+CASE f2p-helpers-never-render failed
+CASE f2p-minimal-renders-across-cycles failed
+CASE p2p-sources-load passed
+CASE p2p-message-text-unchanged passed
+CASE p2p-error-shape-unchanged passed
+CASE p2p-foreign-objects-untouched passed
+CASE p2p-detached-helpers passed
+CASE p2p-assigned-message passed
+CASE p2p-subclass-helpers passed
+CASE p2p-instances-independent passed
+CASE p2p-errors-collectable passed
+CASE p2p-generated-corpus-unchanged passed
+CASE p2p-same-length-errors-independent passed
+CASE p2p-upstream-regressions passed
+REWARD 0 (FAIL_TO_PASS 0/15, PASS_TO_PASS failures 0)

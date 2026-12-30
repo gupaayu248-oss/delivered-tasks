@@ -1,0 +1,143 @@
+inserted /app/include (54 files) and /app/single_include (3 files) into the pristine starter
+=== runner_entry.sh (user runner, env -i, total limit 2100 s)
+runner_entry.sh exit code: 0
+--- runner stderr (last 60 lines)
+compile+gate: 151 s
+G3 unit-json_patch: rc=0 test cases [     10 |   10  | 0  | 1 ] assertions [  1457 | 1457  | 0  |]
+G3 unit-json_pointer: rc=0 test cases [        8 |      8  | 0  | 0 ] assertions [  211102 | 211102  | 0  |]
+G3 unit-diagnostics: rc=0 test cases [      8 |    8  | 0  | 0 ] assertions [  2141 | 2141  | 0  |]
+G3 unit-ordered_json: rc=0 test cases [    5 |  5  | 0  | 0 ] assertions [  49 | 49  | 0  |]
+G3 unit-alt-string: rc=0 test cases [    1 |  1  | 0  | 0 ] assertions [  69 | 69  | 0  |]
+unit-test gate: 331 s
+total: 331 s
+=== measured counters (valgrind: ir = instructions in the measured call, blocks/bytes = heap allocated by it)
+COUNTERS A1 blocks=1288 bytes=141939 ir=9037637 peak=1953224
+COUNTERS A2 blocks=710 bytes=121174 ir=19445436 peak=2129858
+COUNTERS A3 blocks=5028 bytes=453110 ir=3709880 peak=2194568
+COUNTERS A4 blocks=1792 bytes=138299 ir=1326779 peak=700136
+COUNTERS A5 blocks=8465 bytes=766051 ir=6209547 peak=1873409
+COUNTERS A6 blocks=2764 bytes=250614 ir=1981688 peak=654072
+COUNTERS A7 ir=3513914
+COUNTERS A8 ir=1064087
+COUNTERS B1 blocks=44 bytes=67801 ir=15216520 peak=1534594
+COUNTERS B2 blocks=1288 bytes=141939 ir=7239327 peak=1953224
+COUNTERS B3 blocks=3371 bytes=264802 ir=9205654 peak=1954717
+COUNTERS B4 blocks=1788 bytes=142458 ir=1385383 peak=487153
+COUNTERS B5 blocks=5028 bytes=453110 ir=3592648 peak=2194568
+COUNTERS B6 blocks=7630 bytes=761992 ir=6786260 peak=1373505
+COUNTERS B7 blocks=8465 bytes=766051 ir=5898068 peak=1873409
+COUNTERS B8 ir=1185988
+COUNTERS B9 blocks=558 bytes=101646 ir=15190005 peak=1703106
+COUNTERS B10 blocks=2998 bytes=254726 ir=2217491 peak=1338064
+COUNTERS B11 blocks=5103 bytes=441902 ir=3717941 peak=1154389
+COUNTERS B12 ir=2102883
+COUNTERS C1 blocks=11756 bytes=1092296 ir=22394103 peak=1123721
+COUNTERS C2 blocks=3095 bytes=264533 ir=2103497 peak=1171117
+COUNTERS C3 blocks=1558 bytes=140136 ir=922394 peak=354986
+COUNTERS C4 blocks=1571 bytes=128437 ir=1118728 peak=618183
+COUNTERS C5 blocks=14693 bytes=1217815 ir=7777586 peak=2264117
+COUNTERS C6 blocks=1292 bytes=202184 ir=1852856 peak=399431
+COUNTERS C7 blocks=4008 bytes=392884 ir=3182996 peak=999684
+COUNTERS C8 blocks=2007 bytes=247239 ir=2628275 peak=588000
+COUNTERS C9 blocks=809 bytes=105064 ir=3169015 peak=844488
+COUNTERS C10 blocks=910 bytes=110943 ir=8192428 peak=1662488
+COUNTERS C12 ir=1108256
+COUNTERS E2 end_blocks_1=0 end_blocks_9=0 end_bytes_9=0 peak_1=432608 peak_9=432608
+COUNTERS F5 blocks=1727 bytes=161063 peak=434226
+COUNTERS F1 blocks=644 bytes=84975 ir=733863 peak=270195
+COUNTERS F2 blocks=44 bytes=2684 ir=26205 peak=111796
+COUNTERS F3 blocks=350 bytes=48718 ir=5227869 peak=1012832
+=== checks
+G1 PASS
+G2 PASS
+A1 PASS
+A2 PASS
+A3 PASS
+A4 PASS
+A5 PASS
+A6 PASS
+A7 PASS
+A8 PASS
+B1 PASS
+B2 PASS
+B3 PASS
+B4 PASS
+B5 PASS
+B6 PASS
+B7 PASS
+B8 PASS
+B9 PASS
+B10 PASS
+B11 PASS
+B12 PASS
+C1 PASS
+C2 PASS
+C3 PASS
+C4 PASS
+C5 PASS
+C6 PASS
+C7 PASS
+C8 PASS
+C9 PASS
+C10 PASS
+C12 PASS
+D1 PASS
+D2 PASS
+D3 PASS
+D4 PASS
+D5 PASS
+D6 PASS
+E1 PASS
+E2 PASS
+F1 PASS
+F2 PASS
+F3 PASS
+F5 PASS
+G3 PASS
+CASE f2p-patch-inplace-records passed
+CASE f2p-patch-inplace-chains passed
+CASE f2p-diff-records passed
+CASE f2p-diff-chains passed
+CASE f2p-unflatten-records passed
+CASE f2p-unflatten-chains passed
+CASE f2p-flatten-records passed
+CASE f2p-flatten-chains passed
+CASE f2p-patch-ordered-json passed
+CASE f2p-patch-custom-string passed
+CASE f2p-patch-copying-entry-point passed
+CASE f2p-diff-ordered-json passed
+CASE f2p-diff-custom-string passed
+CASE f2p-unflatten-ordered-json passed
+CASE f2p-unflatten-custom-string passed
+CASE f2p-flatten-custom-string passed
+CASE f2p-single-header-patch passed
+CASE f2p-single-header-diff passed
+CASE f2p-single-header-unflatten passed
+CASE f2p-single-header-flatten passed
+CASE f2p-diff-reordered-wide-ordered-json passed
+CASE f2p-diff-large-array passed
+CASE f2p-diff-array-of-arrays passed
+CASE f2p-diff-escaped-keys passed
+CASE f2p-diff-every-value-changed passed
+CASE f2p-unflatten-array-of-arrays passed
+CASE f2p-unflatten-large-array passed
+CASE f2p-unflatten-wide-object passed
+CASE f2p-patch-wide-object passed
+CASE f2p-patch-array passed
+CASE f2p-flatten-wide-object passed
+CASE f2p-unflatten-long-chain passed
+CASE f2p-diff-long-chain passed
+CASE f2p-patch-ordered-json-records passed
+CASE f2p-unflatten-peak-heap passed
+CASE p2p-flatten-results-unchanged passed
+CASE p2p-unflatten-results-unchanged passed
+CASE p2p-diff-results-unchanged passed
+CASE p2p-patch-results-and-failure-state passed
+CASE p2p-round-trips-unchanged passed
+CASE p2p-single-header-results-unchanged passed
+CASE p2p-repeated-calls-independent passed
+CASE p2p-no-memory-retained passed
+CASE p2p-headers-compile passed
+CASE p2p-public-api-smoke passed
+CASE p2p-upstream-unit-tests passed
+REWARD 1 (FAIL_TO_PASS 35/35, PASS_TO_PASS failures 0)

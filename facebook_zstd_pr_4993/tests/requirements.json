@@ -1,0 +1,165 @@
+{
+  "schema": "requirements-v1",
+  "cases": [
+    {
+      "id": "p2p-repo-benchmark-builds",
+      "kind": "PASS_TO_PASS",
+      "requirement": "The regular repository benchmark build and its full scenario list must stay unchanged."
+    },
+    {
+      "id": "p2p-repo-benchmark-runs",
+      "kind": "PASS_TO_PASS",
+      "requirement": "The regular repository benchmark build and its full scenario list must stay unchanged."
+    },
+    {
+      "id": "p2p-repo-scenario-list",
+      "kind": "PASS_TO_PASS",
+      "requirement": "The regular repository benchmark build and its full scenario list must stay unchanged."
+    },
+    {
+      "id": "p2p-package-assembles",
+      "kind": "PASS_TO_PASS",
+      "requirement": "the verifier reproduces that script's file-copy steps and library staging on a POSIX host with gcc"
+    },
+    {
+      "id": "p2p-package-layout-intact",
+      "kind": "PASS_TO_PASS",
+      "requirement": "The documented layout must stay intact"
+    },
+    {
+      "id": "f2p-package-example-builds",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Using the example's own build file, from a copy of the package placed outside the source tree, both example binaries (the static-library flavour and the dynamic-library flavour) must build"
+    },
+    {
+      "id": "f2p-package-zero-diagnostics",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "They must build with zero diagnostics under the existing strict warning flags"
+    },
+    {
+      "id": "f2p-static-flavour-builds-alone",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "must build individually"
+    },
+    {
+      "id": "f2p-dynamic-flavour-builds-alone",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "must build individually"
+    },
+    {
+      "id": "f2p-dynamic-flavour-links-dll",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Each must link the way its name says"
+    },
+    {
+      "id": "f2p-static-flavour-embeds-library",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Each must link the way its name says"
+    },
+    {
+      "id": "f2p-debug-profile-clean",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "in unoptimised and in optimised assert-free profiles"
+    },
+    {
+      "id": "f2p-ndebug-profile-clean",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "in unoptimised and in optimised assert-free profiles"
+    },
+    {
+      "id": "p2p-consumer-links-static-library",
+      "kind": "PASS_TO_PASS",
+      "requirement": "every file consumers rely on must still ship"
+    },
+    {
+      "id": "p2p-consumer-links-dll",
+      "kind": "PASS_TO_PASS",
+      "requirement": "every file consumers rely on must still ship"
+    },
+    {
+      "id": "f2p-static-flavour-runs-correctly",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "run correctly on varied inputs and settings, report the same benchmark results as the regular benchmark, and reject bad arguments the way it does"
+    },
+    {
+      "id": "f2p-dynamic-flavour-runs-correctly",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "run correctly on varied inputs and settings, report the same benchmark results as the regular benchmark, and reject bad arguments the way it does"
+    },
+    {
+      "id": "f2p-exact-exported-scenarios",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Both packaged binaries must offer exactly the regular benchmark's scenarios that use only functions the dynamic library exports"
+    },
+    {
+      "id": "p2p-dll-exports-unchanged",
+      "kind": "PASS_TO_PASS",
+      "requirement": "or widen the dynamic library's exported symbols"
+    },
+    {
+      "id": "p2p-no-outside-header-dirs",
+      "kind": "PASS_TO_PASS",
+      "requirement": "with no repository header directory reachable"
+    },
+    {
+      "id": "f2p-strict-flags-kept",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Do not suppress diagnostics"
+    },
+    {
+      "id": "p2p-reassembly-stable",
+      "kind": "PASS_TO_PASS",
+      "requirement": "the verifier reproduces that script's file-copy steps and library staging on a POSIX host with gcc"
+    },
+    {
+      "id": "f2p-relocated-parallel-build",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "in parallel from a relocated directory"
+    },
+    {
+      "id": "f2p-clean-then-rebuild",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "and again after cleaning"
+    },
+    {
+      "id": "f2p-incremental-rebuilds",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "after any packaged source or header changes the affected binary must be rebuilt, while a repeated build with nothing changed must not rebuild anything"
+    },
+    {
+      "id": "p2p-vs-sources-in-package",
+      "kind": "PASS_TO_PASS",
+      "requirement": "the project must name only sources the package contains"
+    },
+    {
+      "id": "f2p-vs-headers-resolve",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "resolve every header in all four of its configurations with that configuration's include directories and definitions"
+    },
+    {
+      "id": "p2p-vs-make-source-parity",
+      "kind": "PASS_TO_PASS",
+      "requirement": "agree with the make build on the source set"
+    },
+    {
+      "id": "p2p-no-new-suppressions",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Do not suppress diagnostics"
+    },
+    {
+      "id": "p2p-shipped-files-and-logic-kept",
+      "kind": "PASS_TO_PASS",
+      "requirement": "drop binaries, benchmark scenarios or packaged files"
+    },
+    {
+      "id": "p2p-vs-diagnostic-policy-kept",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Do not suppress diagnostics"
+    },
+    {
+      "id": "p2p-vs-project-structure-resolves",
+      "kind": "PASS_TO_PASS",
+      "requirement": "every project it imports (apart from the toolset's own imports and imports guarded by an `Exists()` condition) and every file it lists must resolve inside the package"
+    }
+  ]
+}

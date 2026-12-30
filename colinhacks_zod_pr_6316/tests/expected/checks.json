@@ -1,0 +1,638 @@
+{
+ "checks": {
+  "G1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.loaded",
+     "op": "eq",
+     "value": 1
+    }
+   ]
+  },
+  "G2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "exit",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "tests",
+     "op": "eq",
+     "value": 1863
+    },
+    {
+     "field": "passed",
+     "op": "eq",
+     "value": 1863
+    },
+    {
+     "field": "failed",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "skipped",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "suites_failed",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "A1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.construct_renders",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.construct_touches",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:1c6944b122b8ed331e16f9c1448d7bc1737f7cb7c17137fecaeecec990a6f4d8"
+    }
+   ]
+  },
+  "A2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.own_max",
+     "op": "le",
+     "value": 5
+    },
+    {
+     "field": "counters.helpers_visible",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:ffcd074f2a5f5aec1393da45dab74ceb3f3326975744e748e325c69e62a83466"
+    }
+   ]
+  },
+  "A3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.construct_renders",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.construct_touches",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.own_max",
+     "op": "le",
+     "value": 5
+    },
+    {
+     "field": "counters.stack_ok",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:1c6944b122b8ed331e16f9c1448d7bc1737f7cb7c17137fecaeecec990a6f4d8"
+    }
+   ]
+  },
+  "A4": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.read_renders",
+     "op": "eq",
+     "value": 4
+    },
+    {
+     "field": "counters.read_touches",
+     "op": "eq",
+     "value": 1156
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:e6b077a14958be3c48e7441c6d5b4c374f0c87a0214345472360fe862cb0ef0d"
+    }
+   ]
+  },
+  "A5": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:34b618760df7c12a9fd9a44bdc707cc7bb46fb36a6deb30d66a5539838c52428"
+    }
+   ]
+  },
+  "A6": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:b500df63b87561e057f495a040067fe51bc1d3b5e8867e27e34a21619c86c2ad"
+    }
+   ]
+  },
+  "B1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.construct_renders",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.construct_touches",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.own_max",
+     "op": "le",
+     "value": 5
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:a5031c4c262bd53bf5e5d10893ceea49d08ff1f266e92688992ae06f6c0b4a0b"
+    }
+   ]
+  },
+  "B2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.construct_renders",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.construct_touches",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.own_max",
+     "op": "le",
+     "value": 5
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:a5031c4c262bd53bf5e5d10893ceea49d08ff1f266e92688992ae06f6c0b4a0b"
+    }
+   ]
+  },
+  "B3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.construct_renders",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.construct_touches",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.own_max",
+     "op": "le",
+     "value": 5
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:0d26ecb3143f252e27681101491033d2e7f15a74ebda5a1eb8d5bd5cd02ccc49"
+    }
+   ]
+  },
+  "F2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.construct_renders",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.construct_touches",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.own_max",
+     "op": "le",
+     "value": 5
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:34702e94d49e3671233ef9d48cf216d26c90d45968a0c284b79a00ee1646a22c"
+    }
+   ]
+  },
+  "B4": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.construct_renders",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.construct_touches",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.own_max",
+     "op": "le",
+     "value": 5
+    },
+    {
+     "field": "counters.errors",
+     "op": "eq",
+     "value": 16
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:d3430cbb3291c12b885aed79135c7222a55841ffc8f99b52a4589dc044c24f93"
+    }
+   ]
+  },
+  "B5": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.construct_renders",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.construct_touches",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.own_max",
+     "op": "le",
+     "value": 5
+    },
+    {
+     "field": "counters.errors",
+     "op": "eq",
+     "value": 12
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:87f24b2e59cc4518f0e24141cb3cb2ef856369476812331ff730394d5f625331"
+    }
+   ]
+  },
+  "C1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.touches_hi0",
+     "op": "ratio_le",
+     "value": 12.6,
+     "denominator": "counters.touches_lo0"
+    },
+    {
+     "field": "counters.touches_hi1",
+     "op": "ratio_le",
+     "value": 11.7,
+     "denominator": "counters.touches_lo1"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:e7012933c35450fc730fd3f997995f3e50d36d9613c52ff112f2baed7c70cc79"
+    }
+   ]
+  },
+  "C2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.touches_hi0",
+     "op": "ratio_le",
+     "value": 12.0,
+     "denominator": "counters.touches_lo0"
+    },
+    {
+     "field": "counters.touches_hi1",
+     "op": "ratio_le",
+     "value": 9.8,
+     "denominator": "counters.touches_lo1"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:3e3dde502ad664a22447d691ca4b5779edc3fed29994ad35e85f5ef8ae5fe92f"
+    }
+   ]
+  },
+  "C3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.touches_hi0",
+     "op": "ratio_le",
+     "value": 3.7,
+     "denominator": "counters.touches_lo0"
+    },
+    {
+     "field": "counters.touches_hi1",
+     "op": "ratio_le",
+     "value": 2.0,
+     "denominator": "counters.touches_lo1"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:99d7b7c670ac395abb901228ae3fda328a55d145f8844beca300495b51a549e5"
+    }
+   ]
+  },
+  "D1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.renders",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.touches",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:fb6a43ebc608bb7a7f6913c12485d997f33c768011059c7f93f3b04696bc585b"
+    }
+   ]
+  },
+  "D2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.prototypes_changed",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:3b8c880cc4c4cece3f6554d1b495d2a7c1b6091d94e8006a25eed32b41ff9a3d"
+    }
+   ]
+  },
+  "D3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:2c157294df4dfbf72531a7814b7a3d92a2555022b57b35c20b26296c0064614c"
+    }
+   ]
+  },
+  "D4": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.renders",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.touches",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:314851822a700001328db58b141afc70f5152d9fa7127f03ee16f39dd4852eb2"
+    }
+   ]
+  },
+  "D5": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:b14cd3dd2dcc6b9d38d98142bf3da4471f8d936ef08949bbf37b462c58a0044e"
+    }
+   ]
+  },
+  "E1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.mismatches",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:62da2dba910da9af9bd69228d81dc596609361cfb772abd1cc85f975f7ca8445"
+    }
+   ]
+  },
+  "E2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.renders_total",
+     "op": "le",
+     "value": 9
+    },
+    {
+     "field": "counters.rounds_equal",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:6e56c3f5d2b1f0e59a015dfee2a9f52e8f185186f45fa8e0c523268506ce041f"
+    }
+   ]
+  },
+  "E3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "counters.alive",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "counters.total",
+     "op": "eq",
+     "value": 12
+    }
+   ]
+  },
+  "F1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:a8df9af650dba705cf55f7c825aff53608d6b75e49ac92c16380c3170fa1dc61"
+    }
+   ]
+  },
+  "F3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:188ac2ace87e70942f52a435eb0012e7d85b9b7d92aa73b6b7181ee62b599b25"
+    }
+   ]
+  }
+ }
+}

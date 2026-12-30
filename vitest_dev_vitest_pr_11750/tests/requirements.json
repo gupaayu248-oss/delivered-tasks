@@ -1,0 +1,125 @@
+{
+  "schema": "requirements-v1",
+  "cases": [
+    {
+      "id": "f2p-threads-pool-no-inline-map",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "ordinary runs should compile modules with zero inline source-map payload"
+    },
+    {
+      "id": "f2p-forks-pool-no-inline-map",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "ordinary runs should compile modules with zero inline source-map payload"
+    },
+    {
+      "id": "f2p-vmthreads-pool-no-inline-map",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "ordinary runs should compile modules with zero inline source-map payload"
+    },
+    {
+      "id": "f2p-vmforks-pool-no-inline-map",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "ordinary runs should compile modules with zero inline source-map payload"
+    },
+    {
+      "id": "f2p-larger-transformed-source",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "map-heavy modules should use at most 75% of the unfixed compiled-source characters at the same input size"
+    },
+    {
+      "id": "f2p-shuffled-module-graph",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "map-heavy modules should use at most 75% of the unfixed compiled-source characters at the same input size"
+    },
+    {
+      "id": "f2p-prime-size-dependency",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "map-heavy modules should use at most 75% of the unfixed compiled-source characters at the same input size"
+    },
+    {
+      "id": "f2p-shuffled-power-of-two-dependency",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "map-heavy modules should use at most 75% of the unfixed compiled-source characters at the same input size"
+    },
+    {
+      "id": "f2p-warm-dependency-threads",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "ordinary runs should compile modules with zero inline source-map payload"
+    },
+    {
+      "id": "f2p-warm-dependency-forks",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "ordinary runs should compile modules with zero inline source-map payload"
+    },
+    {
+      "id": "f2p-in-process-server-runner",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "ordinary runs should compile modules with zero inline source-map payload"
+    },
+    {
+      "id": "f2p-cached-dependency-reload",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Filesystem-cached runs must preserve mappings after both the first load and a reload"
+    },
+    {
+      "id": "f2p-cache-initial-load",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Filesystem-cached runs must preserve mappings after both the first load and a reload"
+    },
+    {
+      "id": "f2p-cache-repeat-load",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Filesystem-cached runs must preserve mappings after both the first load and a reload"
+    },
+    {
+      "id": "f2p-rehydrated-graph-map",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Filesystem-cached runs must preserve mappings after both the first load and a reload"
+    },
+    {
+      "id": "p2p-debugger-source-map",
+      "kind": "PASS_TO_PASS",
+      "requirement": "a debugger attached to the main process must still receive a usable source map"
+    },
+    {
+      "id": "f2p-ordinary-after-debugger-closes",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "closing the debugger must restore the ordinary-run behavior"
+    },
+    {
+      "id": "f2p-mapped-error-parity",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Test values, error kinds and messages, and mapped stack locations must remain the same"
+    },
+    {
+      "id": "p2p-missing-import-failure",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Test values, error kinds and messages, and mapped stack locations must remain the same"
+    },
+    {
+      "id": "f2p-retry-after-missing-import",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "including when a failed load is retried"
+    },
+    {
+      "id": "f2p-marker-like-source-text",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Test values, error kinds and messages, and mapped stack locations must remain the same"
+    },
+    {
+      "id": "f2p-edit-first-cycle",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "After a file changes, subsequent runs must use the current code and mapping."
+    },
+    {
+      "id": "f2p-edit-second-cycle",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "After a file changes, subsequent runs must use the current code and mapping."
+    },
+    {
+      "id": "p2p-existing-tests",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Existing public test behavior and the project's diagnostic policies must remain intact."
+    }
+  ]
+}

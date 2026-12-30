@@ -1,0 +1,35 @@
+{
+  "task": "originbench/agenda_agenda_pr_1827",
+  "revision": "1.0.0",
+  "date": "2026-12-29",
+  "method": "both images built from this package with --network none; only /app/packages/agenda/src and /app/packages/mongo-backend/src and /app/packages/postgres-backend/src and /app/packages/redis-backend/src transferred to the separate verifier",
+  "runs": [
+    {
+      "run": "oracle/run_1",
+      "reward": 1.0,
+      "cases": 23,
+      "passed": 23,
+      "failed": []
+    },
+    {
+      "run": "nop/run_1",
+      "reward": 0.0,
+      "cases": 23,
+      "passed": 11,
+      "failed": [
+        "f2p-start-loss-is-a-skip",
+        "f2p-start-loss-restores-and-rejects",
+        "f2p-start-renews-generation",
+        "f2p-touch-chained-generations",
+        "f2p-touch-false-rolls-back",
+        "f2p-lock-lost-error-shape",
+        "f2p-stale-completion-writes-nothing",
+        "f2p-shutdown-preserves-takeover",
+        "f2p-mongo-exact-millisecond-match",
+        "f2p-mongo-false-without-change",
+        "f2p-postgres-conditional-save",
+        "f2p-redis-conditional-save"
+      ]
+    }
+  ]
+}

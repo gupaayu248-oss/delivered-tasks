@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = ["/app/include", "/app/single_include"]
+
+[task]
+name = "originbench/nlohmann_json_pr_5861"
+version = "1.0.0"
+description = "Cut the instructions and heap allocations of nlohmann/json flatten(), unflatten(), diff() and patch()/patch_inplace() to stated fractions of the unmodified repository for json, ordered_json and custom string types, in the multi-header sources and the single header, while every result, diff operation, exception and failure state stays exactly the same (C++)."
+authors = [{ name = "Ayush Gupta" }]
+keywords = ["cpp", "nlohmann-json", "performance", "json-patch", "json-pointer", "allocations", "header-only"]
+
+[metadata]
+language = "C++"
+framework = "GCC 13 (C++17, header-only; doctest; valgrind 3.19)"
+workflow = "Performance debugging"
+domain = "Software engineering"
+subdomain = "File format parsing and serialization"
+origin = "repository"
+repository = "https://github.com/nlohmann/json"
+issue = "https://github.com/nlohmann/json/pull/5861"
+base_commit = "4da932f518feb262d29b08aedec10ec0c45fa501"
+expert_minutes = 300
+agent_tools = ["bash", "g++", "make", "valgrind", "python3"]
+verifier_tools = ["bash", "g++", "valgrind", "python3"]
+
+[agent]
+timeout_sec = 2400
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 2400
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 1200
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "no-network"

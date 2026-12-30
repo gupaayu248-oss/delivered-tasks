@@ -1,0 +1,140 @@
+{
+  "schema": "requirements-v1",
+  "cases": [
+    {
+      "id": "f2p-safeparse-construction",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Building the error for a failed parse must not render the error's message text or read any data of its issues."
+    },
+    {
+      "id": "f2p-fresh-error-own-properties",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "A newly created error must carry no more than five own properties (enumerable or not)."
+    },
+    {
+      "id": "f2p-throwing-parse-construction",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "synchronous, asynchronous, throwing and non-throwing parsing"
+    },
+    {
+      "id": "f2p-message-rendered-once",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "The message must be produced only when the message or the error's string form is read, and then at most once for a given set of issues, however often it is read."
+    },
+    {
+      "id": "f2p-async-parse-construction",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "This holds for every way an error is produced: synchronous, asynchronous"
+    },
+    {
+      "id": "f2p-mini-construction",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "top-level functions and schema methods, `zod/mini`"
+    },
+    {
+      "id": "f2p-direct-construction",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "errors constructed directly from a list of issues"
+    },
+    {
+      "id": "f2p-encode-decode-construction",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "the encode and decode variants"
+    },
+    {
+      "id": "f2p-schema-method-construction",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "top-level functions and schema methods"
+    },
+    {
+      "id": "f2p-object-schema-construction",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Building the error for a failed parse must not render the error's message text"
+    },
+    {
+      "id": "f2p-add-issue-one-at-a-time",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "After issues have been added to an existing error, producing its message must cost work that grows no faster than 1.5 times the growth in the number of issues the error holds."
+    },
+    {
+      "id": "f2p-add-issues-in-batches",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "producing its message must cost work that grows no faster than 1.5 times the growth in the number of issues the error holds"
+    },
+    {
+      "id": "f2p-add-issue-after-read",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "After issues have been added to an existing error"
+    },
+    {
+      "id": "f2p-helpers-never-render",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "Using an error's issues, name, helper methods or the error utility functions must never produce it."
+    },
+    {
+      "id": "f2p-minimal-renders-across-cycles",
+      "kind": "FAIL_TO_PASS",
+      "requirement": "at most once for a given set of issues, however often it is read"
+    },
+    {
+      "id": "p2p-sources-load",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Everything callers can observe about errors today must stay the same"
+    },
+    {
+      "id": "p2p-message-text-unchanged",
+      "kind": "PASS_TO_PASS",
+      "requirement": "message text, string form, enumerable keys and JSON form"
+    },
+    {
+      "id": "p2p-error-shape-unchanged",
+      "kind": "PASS_TO_PASS",
+      "requirement": "class relationships (`instanceof`)"
+    },
+    {
+      "id": "p2p-foreign-objects-untouched",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Initializing a foreign object, a built-in `Error` or an instance of an unrelated class as an error must not change any other object, including shared built-in prototypes and other instances of that class."
+    },
+    {
+      "id": "p2p-detached-helpers",
+      "kind": "PASS_TO_PASS",
+      "requirement": "including when detached from the error and on instances of subclasses"
+    },
+    {
+      "id": "p2p-assigned-message",
+      "kind": "PASS_TO_PASS",
+      "requirement": "assigned messages"
+    },
+    {
+      "id": "p2p-subclass-helpers",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Every helper it offers today (`format`, `flatten`, `addIssue`, `addIssues`, `isEmpty` and the string form) must keep working"
+    },
+    {
+      "id": "p2p-instances-independent",
+      "kind": "PASS_TO_PASS",
+      "requirement": "helper results, issue order"
+    },
+    {
+      "id": "p2p-errors-collectable",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Dropped errors and their issue lists must be collectable; nothing may keep the most recently created error alive."
+    },
+    {
+      "id": "p2p-generated-corpus-unchanged",
+      "kind": "PASS_TO_PASS",
+      "requirement": "message text, string form, enumerable keys and JSON form, assigned messages"
+    },
+    {
+      "id": "p2p-same-length-errors-independent",
+      "kind": "PASS_TO_PASS",
+      "requirement": "issue order, and class relationships"
+    },
+    {
+      "id": "p2p-upstream-regressions",
+      "kind": "PASS_TO_PASS",
+      "requirement": "Everything callers can observe about errors today must stay the same: message text, string form, enumerable keys and JSON form, assigned messages, helper results, issue order, and class relationships (`instanceof`)."
+    }
+  ]
+}

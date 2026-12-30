@@ -1,0 +1,183 @@
+== PostgreSQL 18 on 127.0.0.1:5432, Redis 7.4 on 127.0.0.1:6379, mongod v7.0.14 ==
+== build ==
+PASS workspace build and typecheck
+== hidden checks: packages/agenda/core-ownership.test.ts ==
+
+35 stale callback failure preserves the winner record: Error: toBeUndefined: 1
+    at need (file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/harness.mjs:44:32)
+    at Object.toBeUndefined (file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/harness.mjs:64:24)
+    at file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/main.mts:153:157
+    at async limited (file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/harness.mjs:116:3)
+   
+43 stop does not release a takeover lock: Error: toEqual
+    at need (file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/harness.mjs:44:32)
+    at Object.toEqual (file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/harness.mjs:62:22)
+    at file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/main.mts:191:140
+    at async limited (file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/harness.mjs:116:3)
+    at async run (
+44 drain does not release a takeover lock: Error: toEqual
+    at need (file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/harness.mjs:44:32)
+    at Object.toEqual (file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/harness.mjs:62:22)
+    at file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/main.mts:192:142
+    at async limited (file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/harness.mjs:116:3)
+    at async run (
+47 a late takeover wins over stop cleanup: Error: toEqual
+    at need (file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/harness.mjs:44:32)
+    at Object.toEqual (file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/harness.mjs:62:22)
+    at file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/main.mts:195:147
+    at async limited (file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/harness.mjs:116:3)
+    at async run (
+51 lock-loss error has stable name and message components: TypeError: Cannot read properties of undefined (reading 'name')
+    at file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/main.mts:202:188
+    at async limited (file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/harness.mjs:116:3)
+    at async run (file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3zFOVX6L/harness.mjs:132:4)
+    at async file:///var/tmp/grade-E6qPRS/packages/agenda/.h-3z
+CHECK T15 failed
+CHECK T16 failed
+CHECK T17 failed
+CHECK T18 failed
+CHECK T19 failed
+CHECK T20 failed
+CHECK T21 failed
+CHECK T22 failed
+CHECK T23 passed
+CHECK T24 failed
+CHECK T25 failed
+CHECK T26 passed
+CHECK T27 passed
+CHECK T28 passed
+CHECK T29 failed
+CHECK T30 failed
+CHECK T31 passed
+CHECK T32 passed
+CHECK T33 failed
+CHECK T34 failed
+CHECK T35 failed
+CHECK T36 passed
+CHECK T37 passed
+CHECK T38 passed
+CHECK T39 passed
+CHECK T40 passed
+CHECK T41 passed
+CHECK T42 passed
+CHECK T43 failed
+CHECK T44 failed
+CHECK T45 passed
+CHECK T46 passed
+CHECK T47 failed
+CHECK T48 passed
+CHECK T49 passed
+CHECK T50 passed
+CHECK T51 failed
+== hidden checks: packages/mongo-backend/repository-ownership.test.ts ==
+    at need (file:///var/tmp/grade-E6qPRS/packages/mongo-backend/.h-UsYlaPi1/harness.mjs:44:32)
+    at Object.toEqual (file:///var/tmp/grade-E6qPRS/packages/mongo-backend/.h-UsYlaPi1/harness.mjs:62:22)
+    at file:///var/tmp/grade-E6qPRS/packages/mongo-backend/.h-UsYlaPi1/main.mts:84:66
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async l
+08 unlocked row returns false: Error: toBe: undefined / false
+    at need (file:///var/tmp/grade-E6qPRS/packages/mongo-backend/.h-UsYlaPi1/harness.mjs:44:32)
+    at Object.toBe (file:///var/tmp/grade-E6qPRS/packages/mongo-backend/.h-UsYlaPi1/harness.mjs:61:19)
+    at file:///var/tmp/grade-E6qPRS/packages/mongo-backend/.h-UsYlaPi1/main.mts:90:76
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+09 removed row returns false: Error: job 6b33cdb1191bdd3f16d0c756 (name: owned-9) cannot be updated in the database, maybe it does not exist anymore?
+    at MongoJobRepository.saveJobState (file:///var/tmp/grade-E6qPRS/packages/mongo-backend/dist/MongoJobRepository.js:652:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///var/tmp/grade-E6qPRS/packages/mongo-backend/.h-Us
+12 a one millisecond difference does not match: Error: toBe: undefined / false
+    at need (file:///var/tmp/grade-E6qPRS/packages/mongo-backend/.h-UsYlaPi1/harness.mjs:44:32)
+    at Object.toBe (file:///var/tmp/grade-E6qPRS/packages/mongo-backend/.h-UsYlaPi1/harness.mjs:61:19)
+    at file:///var/tmp/grade-E6qPRS/packages/mongo-backend/.h-UsYlaPi1/main.mts:109:100
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+13 a distinct Date with the same millisecond matches: Error: toBe: undefined / true
+    at need (file:///var/tmp/grade-E6qPRS/packages/mongo-backend/.h-UsYlaPi1/harness.mjs:44:32)
+    at Object.toBe (file:///var/tmp/grade-E6qPRS/packages/mongo-backend/.h-UsYlaPi1/harness.mjs:61:19)
+    at file:///var/tmp/grade-E6qPRS/packages/mongo-backend/.h-UsYlaPi1/main.mts:114:116
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+52 a conditional miss does not change the existing unconditional missing-row error: Error: job 000000000000000000000052 (name: missing) cannot be updated in the database, maybe it does not exist anymore?
+    at MongoJobRepository.saveJobState (file:///var/tmp/grade-E6qPRS/packages/mongo-backend/dist/MongoJobRepository.js:652:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///var/tmp/grade-E6qPRS/packages/mongo-backend/.h-Us
+CHECK M01 failed
+CHECK M02 failed
+CHECK M03 failed
+CHECK M04 failed
+CHECK M05 failed
+CHECK M06 failed
+CHECK M07 failed
+CHECK M08 failed
+CHECK M09 failed
+CHECK M10 passed
+CHECK M11 passed
+CHECK M12 failed
+CHECK M13 failed
+CHECK M14 passed
+CHECK M52 failed
+== hidden checks: packages/postgres-backend/postgres-contract.test.ts ==
+atomically accepts a matching generation: Error: toBe: undefined / true
+    at need (file:///var/tmp/grade-E6qPRS/packages/postgres-backend/.h-Nh3pMnHO/harness.mjs:44:32)
+    at Object.toBe (file:///var/tmp/grade-E6qPRS/packages/postgres-backend/.h-Nh3pMnHO/harness.mjs:61:19)
+    at file:///var/tmp/grade-E6qPRS/packages/postgres-backend/.h-Nh3pMnHO/main.mts:21:194
+    at process.processTicksAndRejections (node:internal/process/task_queues
+rejects a stale generation without mutation: Error: toBe: undefined / false
+    at need (file:///var/tmp/grade-E6qPRS/packages/postgres-backend/.h-Nh3pMnHO/harness.mjs:44:32)
+    at Object.toBe (file:///var/tmp/grade-E6qPRS/packages/postgres-backend/.h-Nh3pMnHO/harness.mjs:61:19)
+    at file:///var/tmp/grade-E6qPRS/packages/postgres-backend/.h-Nh3pMnHO/main.mts:22:217
+    at process.processTicksAndRejections (node:internal/process/task_queue
+compares PostgreSQL timestamps at JavaScript millisecond precision: Error: toBe: undefined / true
+    at need (file:///var/tmp/grade-E6qPRS/packages/postgres-backend/.h-Nh3pMnHO/harness.mjs:44:32)
+    at Object.toBe (file:///var/tmp/grade-E6qPRS/packages/postgres-backend/.h-Nh3pMnHO/harness.mjs:61:19)
+    at file:///var/tmp/grade-E6qPRS/packages/postgres-backend/.h-Nh3pMnHO/main.mts:23:244
+    at process.processTicksAndRejections (node:internal/process/task_queues
+CHECK PG1 failed
+CHECK PG2 failed
+CHECK PG3 failed
+== hidden checks: packages/redis-backend/redis-contract.test.ts ==
+atomically accepts a matching generation: Error: toBe: undefined / true
+    at need (file:///var/tmp/grade-E6qPRS/packages/redis-backend/.h-d0erCz6s/harness.mjs:44:32)
+    at Object.toBe (file:///var/tmp/grade-E6qPRS/packages/redis-backend/.h-d0erCz6s/harness.mjs:61:19)
+    at file:///var/tmp/grade-E6qPRS/packages/redis-backend/.h-d0erCz6s/main.mts:21:197
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+rejects a stale generation without mutation: Error: toBe: undefined / false
+    at need (file:///var/tmp/grade-E6qPRS/packages/redis-backend/.h-d0erCz6s/harness.mjs:44:32)
+    at Object.toBe (file:///var/tmp/grade-E6qPRS/packages/redis-backend/.h-d0erCz6s/harness.mjs:61:19)
+    at file:///var/tmp/grade-E6qPRS/packages/redis-backend/.h-d0erCz6s/main.mts:22:220
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+returns false for a removed owned row: Error: job 2bd54723-210f-4c53-919d-77beacf10267 (name: redis-removed) cannot be updated in the database, maybe it does not exist anymore?
+    at RedisJobRepository.saveJobState (file:///var/tmp/grade-E6qPRS/packages/redis-backend/dist/RedisJobRepository.js:728:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///var/tmp/grade-E6qPRS/packages/r
+CHECK RD1 failed
+CHECK RD2 failed
+CHECK RD3 failed
+PASS upstream packages/agenda (all) (207 tests, attempt 1)
+PASS upstream packages/postgres-backend (all) (233 tests, attempt 1)
+PASS upstream packages/redis-backend (all) (235 tests, attempt 1)
+CASE f2p-start-loss-is-a-skip failed
+CASE f2p-start-loss-restores-and-rejects failed
+CASE f2p-start-renews-generation failed
+CASE f2p-touch-chained-generations failed
+CASE f2p-touch-false-rolls-back failed
+CASE f2p-lock-lost-error-shape failed
+CASE f2p-stale-completion-writes-nothing failed
+CASE f2p-shutdown-preserves-takeover failed
+CASE f2p-mongo-exact-millisecond-match failed
+CASE f2p-mongo-false-without-change failed
+CASE f2p-postgres-conditional-save failed
+CASE f2p-redis-conditional-save failed
+CASE p2p-touch-progress-values passed
+CASE p2p-progress-after-success passed
+CASE p2p-cancel-and-repository-errors passed
+CASE p2p-once-only-lifecycle-events passed
+CASE p2p-touches-settle-first passed
+CASE p2p-matching-completion passed
+CASE p2p-shutdown-starts-nothing passed
+CASE p2p-legacy-and-unlocked passed
+CASE p2p-mongo-unconditional-and-errors passed
+CASE p2p-build-and-types passed
+CASE p2p-upstream-regressions passed
+REWARD 0 (FAIL_TO_PASS 0/12, PASS_TO_PASS failures 0)

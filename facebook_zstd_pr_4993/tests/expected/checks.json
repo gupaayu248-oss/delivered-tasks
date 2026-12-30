@@ -1,0 +1,774 @@
+{
+ "checks": {
+  "G1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    }
+   ]
+  },
+  "G2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    }
+   ]
+  },
+  "A1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "assembled",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "field": "errors",
+     "op": "len_eq",
+     "value": 0
+    }
+   ]
+  },
+  "A2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "layout_digest",
+     "op": "eq",
+     "value": "sha256:3dae6efe367717e54b981ba32e4c06df965587daf0e621c1698ff463a34cf14c"
+    },
+    {
+     "field": "example_build_files",
+     "op": "eq",
+     "value": 3
+    }
+   ]
+  },
+  "A3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "rc",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "A4": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "rc",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "diagnostics",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "B1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "rc",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "exists",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "B2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "rc",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "exists",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "B3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "is_elf",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "field": "needs_dll",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "field": "imported_zstd_symbols",
+     "op": "ge",
+     "value": 20
+    },
+    {
+     "field": "defined_zstd_symbols",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "helper_calls",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "B4": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "is_elf",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "field": "needs_dll",
+     "op": "eq",
+     "value": false
+    },
+    {
+     "field": "defined_zstd_symbols",
+     "op": "ge",
+     "value": 100
+    },
+    {
+     "field": "helper_calls",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "B5": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "rc",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "diagnostics",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "B6": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "rc",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "diagnostics",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "C1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "rc",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "output_digest",
+     "op": "eq",
+     "value": "sha256:72227f1b71ea1611ddc4e9a2d653afe8bf15839c226f885a060fcec484570795"
+    }
+   ]
+  },
+  "C2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "rc",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "output_digest",
+     "op": "eq",
+     "value": "sha256:72227f1b71ea1611ddc4e9a2d653afe8bf15839c226f885a060fcec484570795"
+    }
+   ]
+  },
+  "C3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "rcs",
+     "op": "eq",
+     "value": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      11
+     ]
+    },
+    {
+     "field": "failures_reported",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "scenarios_reported",
+     "op": "ge",
+     "value": 7
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:e867ee8caaf85c45d1a5ecca5f4505f44e0ffe644d105a9e9cb8d71705985a09"
+    }
+   ]
+  },
+  "C4": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "rcs",
+     "op": "eq",
+     "value": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      11
+     ]
+    },
+    {
+     "field": "failures_reported",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "scenarios_reported",
+     "op": "ge",
+     "value": 7
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:e867ee8caaf85c45d1a5ecca5f4505f44e0ffe644d105a9e9cb8d71705985a09"
+    }
+   ]
+  },
+  "D1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "n",
+     "op": "eq",
+     "value": 23
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:5214a1d9ad82ba5f0b1ec2bd91173bbfb9cd12186d5d3802e6b57e871ccca5c2"
+    }
+   ]
+  },
+  "D2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "required",
+     "op": "eq",
+     "value": 18
+    },
+    {
+     "field": "lib_reported",
+     "op": "eq",
+     "value": 18
+    },
+    {
+     "field": "lib_missing",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "lib_extra",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "dll_reported",
+     "op": "eq",
+     "value": 18
+    },
+    {
+     "field": "dll_missing",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "dll_extra",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "D3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "n_exports",
+     "op": "eq",
+     "value": 184
+    },
+    {
+     "field": "digest",
+     "op": "eq",
+     "value": "sha256:81c7c3e85a619236419a074a82dd9d767bbc8d23843be541972dc9d1eac532e1"
+    }
+   ]
+  },
+  "D4": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "outside_include_dirs",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "D5": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "compile_commands",
+     "op": "ge",
+     "value": 2
+    },
+    {
+     "field": "missing_strict_flags",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "suppression_flags",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "E1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "reassembled",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "field": "same_layout",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "E2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "rc",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "both_built",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "E3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "clean_rc",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "binaries_left",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "sources_kept",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "field": "rebuild_rc",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "E4": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "lib_built",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "field": "dll_built",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "field": "lib_sources",
+     "op": "ge",
+     "value": 1
+    },
+    {
+     "field": "dll_sources",
+     "op": "ge",
+     "value": 1
+    },
+    {
+     "field": "lib_headers",
+     "op": "ge",
+     "value": 1
+    },
+    {
+     "field": "dll_headers",
+     "op": "ge",
+     "value": 1
+    },
+    {
+     "field": "stale_dependencies",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "noop_rebuilds",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "F1": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "missing_sources",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "has_sources",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "F2": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "configs",
+     "op": "eq",
+     "value": 4
+    },
+    {
+     "field": "unresolved_configs",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "F3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "parity",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "field": "has_main",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "F4": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "files_with_new_suppressions",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "F5": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "build_logic_preserved",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "field": "dropped_package_files",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "F6": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "policy_unchanged",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "field": "import_defs_unchanged",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "F7": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "bad_imports",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "missing_items",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "declared_configs",
+     "op": "eq",
+     "value": 4
+    },
+    {
+     "field": "configs_with_settings",
+     "op": "eq",
+     "value": 4
+    },
+    {
+     "field": "solution_ok",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "H3": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "mismatch",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "H4": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "mismatch",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "H5": {
+   "assert": [
+    {
+     "field": "status",
+     "op": "eq",
+     "value": "ok"
+    },
+    {
+     "field": "lib_mismatch",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "field": "dll_mismatch",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,251 @@
+{
+  "task": "originbench/agenda_agenda_pr_1827",
+  "revision": "1.0.0",
+  "scoring": "ctrf-standard (rubric-fractional-v1)",
+  "reward": "0 if any PASS_TO_PASS case fails, otherwise passed FAIL_TO_PASS cases / 12",
+  "grading_input": "/app/packages/{agenda,mongo-backend,postgres-backend,redis-backend}/src only, run inside the pristine starter monorepo at /opt/agenda-base with its own node_modules, throwaway PostgreSQL 18 and Redis 7.4, and the bundled mongod 7.0.14",
+  "hidden_test_files": [
+    "tests/core-ownership.test.ts (37 checks, packages/agenda)",
+    "tests/repository-ownership.test.ts (15 checks, packages/mongo-backend)",
+    "tests/postgres-contract.test.ts (3 checks, packages/postgres-backend)",
+    "tests/redis-contract.test.ts (3 checks, packages/redis-backend)"
+  ],
+  "expected_hidden_checks": 58,
+  "expected_upstream_passing": {
+    "packages/agenda": 207,
+    "packages/postgres-backend": 233,
+    "packages/redis-backend": 235
+  },
+  "solution_parts": {
+    "P1": "packages/agenda/src/types/JobRepository.ts: SaveJobStateOptions gains expectedLockedAt?: Date and saveJobState returns Promise<void | boolean> (undefined from legacy repositories counts as success)",
+    "P2": "packages/agenda/src/Job.ts: exported JobLockLostError; lock-moving writes (start, touch, end) serialized in invocation order, each expecting the lockedAt the previous accepted write produced and advancing it even within one clock millisecond; start renewal with full local rollback on false; touch commits local state and emits progress only after an accepted write, rolls back on false, keeps cancellation and repository errors; final persist/release conditional on the latest accepted generation, after pending touches settle",
+    "P3": "packages/agenda/src/JobProcessor.ts: a start-time JobLockLostError is a silent skip (no handler, events, retry or error); once stop()/drain() begins no prefetched handler starts; every unstarted release (late acquisition, limit rejection, far-future dequeue) is a conditional release that keeps a takeover and is awaited before shutdown resolves or disconnects; running jobs keep their locks",
+    "P4": "packages/agenda/src/index.ts: JobLockLostError exported from agenda",
+    "P5": "packages/mongo-backend/src/MongoJobRepository.ts: conditional updateOne filtered on the exact lockedAt; true/false from matchedCount; unconditional path and errors unchanged",
+    "P6": "packages/postgres-backend/src/PostgresJobRepository.ts: conditional UPDATE ... AND date_trunc('milliseconds', locked_at) = expected (lockJob() stores microseconds, agenda holds milliseconds); true/false from rowCount",
+    "P7": "packages/redis-backend/src/RedisJobRepository.ts: Lua compare-and-set script on the job hash's lockedAtMs; missing job or different lock returns false"
+  },
+  "cases": [
+    {
+      "id": "f2p-start-loss-is-a-skip",
+      "kind": "FAIL_TO_PASS",
+      "sentence": "The processor treats this as a skip: no handler, persistent change or log, lifecycle/progress/retry publication, retry, or Agenda error.",
+      "checks": [
+        "T15 15 does not invoke a handler after pre-start ownership loss",
+        "T16 16 preserves the replacement lock",
+        "T17 17 leaves persisted scheduling state unchanged",
+        "T18 18 emits no lifecycle events"
+      ]
+    },
+    {
+      "id": "f2p-start-loss-restores-and-rejects",
+      "kind": "FAIL_TO_PASS",
+      "sentence": "If that write returns `false`, restore all locally changed start fields and reject with `JobLockLostError`.",
+      "checks": [
+        "T19 19 exposes the public lock-loss error",
+        "T20 20 restores local pre-start fields"
+      ]
+    },
+    {
+      "id": "f2p-start-renews-generation",
+      "kind": "FAIL_TO_PASS",
+      "sentence": "`Job.run()` must renew a processor-owned generation as its start write, advancing it even within one clock millisecond.",
+      "checks": [
+        "T21 21 renews to a later generation before a successful handler",
+        "T22 22 makes the first touch expect the start generation"
+      ]
+    },
+    {
+      "id": "f2p-touch-chained-generations",
+      "kind": "FAIL_TO_PASS",
+      "sentence": "Apply `touch()` calls in invocation order, including unawaited calls, and advance ownership after every accepted write.",
+      "checks": [
+        "T24 24 chains each expected generation from the preceding write",
+        "T25 25 advances every generation in the same clock millisecond"
+      ]
+    },
+    {
+      "id": "f2p-touch-false-rolls-back",
+      "kind": "FAIL_TO_PASS",
+      "sentence": "On `false`, restore local lock/progress, publish nothing, and reject with `JobLockLostError`.",
+      "checks": [
+        "T29 29 emits no progress after explicit false",
+        "T30 30 rolls local lock and progress back after explicit false"
+      ]
+    },
+    {
+      "id": "f2p-lock-lost-error-shape",
+      "kind": "FAIL_TO_PASS",
+      "sentence": "Its name is `JobLockLostError`; its message includes the job name, id, and `lost its lock`.",
+      "checks": [
+        "T51 51 lock-loss error has stable name and message components"
+      ]
+    },
+    {
+      "id": "f2p-stale-completion-writes-nothing",
+      "kind": "FAIL_TO_PASS",
+      "sentence": "On mismatch, write nothing, preserve the takeover record, do not remove the job",
+      "checks": [
+        "T33 33 stale successful completion preserves the winner record",
+        "T34 34 stale failed completion preserves the winner record",
+        "T35 35 stale callback failure preserves the winner record"
+      ]
+    },
+    {
+      "id": "f2p-shutdown-preserves-takeover",
+      "kind": "FAIL_TO_PASS",
+      "sentence": "Every unstarted release, including late acquisition, limit rejection, and far-future dequeue, must preserve a takeover and finish before shutdown resolves or disconnects.",
+      "checks": [
+        "T43 43 stop does not release a takeover lock",
+        "T44 44 drain does not release a takeover lock",
+        "T47 47 a late takeover wins over stop cleanup"
+      ]
+    },
+    {
+      "id": "f2p-mongo-exact-millisecond-match",
+      "kind": "FAIL_TO_PASS",
+      "sentence": "With an expected lock, atomically write state only on an exact JavaScript-millisecond match.",
+      "checks": [
+        "M01 01 matching renewal returns true",
+        "M02 02 matching release returns true",
+        "M12 12 a one millisecond difference does not match",
+        "M13 13 a distinct Date with the same millisecond matches"
+      ]
+    },
+    {
+      "id": "f2p-mongo-false-without-change",
+      "kind": "FAIL_TO_PASS",
+      "sentence": "Return `true` on a write; return `false` without changing fields for a missing, unlocked, or differently locked job.",
+      "checks": [
+        "M03 03 mismatch returns false",
+        "M04 04 mismatch preserves lock",
+        "M05 05 mismatch preserves progress",
+        "M06 06 mismatch preserves finish fields",
+        "M07 07 mismatch preserves retry fields",
+        "M08 08 unlocked row returns false",
+        "M09 09 removed row returns false",
+        "M52 52 a conditional miss does not change the existing unconditional missing-row error"
+      ]
+    },
+    {
+      "id": "f2p-postgres-conditional-save",
+      "kind": "FAIL_TO_PASS",
+      "sentence": "including PostgreSQL sub-millisecond values",
+      "checks": [
+        "PG1 atomically accepts a matching generation",
+        "PG2 rejects a stale generation without mutation",
+        "PG3 compares PostgreSQL timestamps at JavaScript millisecond precision"
+      ]
+    },
+    {
+      "id": "f2p-redis-conditional-save",
+      "kind": "FAIL_TO_PASS",
+      "sentence": "MongoDB, PostgreSQL, and Redis must implement this",
+      "checks": [
+        "RD1 atomically accepts a matching generation",
+        "RD2 rejects a stale generation without mutation",
+        "RD3 returns false for a removed owned row"
+      ]
+    },
+    {
+      "id": "p2p-touch-progress-values",
+      "kind": "PASS_TO_PASS",
+      "sentence": "A bare touch preserves progress; zero is a value.",
+      "checks": [
+        "T23 23 applies unawaited touches in invocation order",
+        "T26 26 preserves progress for a bare touch",
+        "T27 27 treats zero as supplied progress"
+      ]
+    },
+    {
+      "id": "p2p-progress-after-success",
+      "kind": "PASS_TO_PASS",
+      "sentence": "Commit local state and publish progress only after success.",
+      "checks": [
+        "T28 28 emits progress only after accepted persistence"
+      ]
+    },
+    {
+      "id": "p2p-cancel-and-repository-errors",
+      "kind": "PASS_TO_PASS",
+      "sentence": "A canceled job performs no write and keeps its cancellation error. Repository errors propagate unchanged.",
+      "checks": [
+        "T31 31 cancellation wins before repository access",
+        "T32 32 propagates repository errors by identity"
+      ]
+    },
+    {
+      "id": "p2p-once-only-lifecycle-events",
+      "kind": "PASS_TO_PASS",
+      "sentence": "retain existing once-only handler lifecycle events",
+      "checks": [
+        "T36 36 successful handler events remain once-only after final loss",
+        "T37 37 failed handler events remain once-only after final loss"
+      ]
+    },
+    {
+      "id": "p2p-touches-settle-first",
+      "kind": "PASS_TO_PASS",
+      "sentence": "Touches invoked before final persistence must settle first.",
+      "checks": [
+        "T39 39 pending touches settle before final release"
+      ]
+    },
+    {
+      "id": "p2p-matching-completion",
+      "kind": "PASS_TO_PASS",
+      "sentence": "Matching, forked-child, retry, and remove-on-complete behavior remains compatible.",
+      "checks": [
+        "T38 38 matching completion persists and unlocks",
+        "T40 40 rejected final ownership prevents remove-on-complete"
+      ]
+    },
+    {
+      "id": "p2p-shutdown-starts-nothing",
+      "kind": "PASS_TO_PASS",
+      "sentence": "Once `stop()` or `drain()` begins, no prefetched handler may start.",
+      "checks": [
+        "T41 41 stop releases a matching prefetched lock",
+        "T42 42 drain releases a matching prefetched lock",
+        "T45 45 stop awaits and releases an acquisition returning after shutdown",
+        "T46 46 drain awaits and releases an acquisition returning after shutdown",
+        "T48 48 no queued handler starts after shutdown begins"
+      ]
+    },
+    {
+      "id": "p2p-legacy-and-unlocked",
+      "kind": "PASS_TO_PASS",
+      "sentence": "Legacy `undefined` commits the local update.",
+      "checks": [
+        "T49 49 legacy undefined conditional results still complete",
+        "T50 50 direct unlocked touch remains unconditional"
+      ]
+    },
+    {
+      "id": "p2p-mongo-unconditional-and-errors",
+      "kind": "PASS_TO_PASS",
+      "sentence": "Omission stays unconditional. Preserve existing missing-job and `without job ID` errors.",
+      "checks": [
+        "M10 10 conditional state without id returns the existing no-id error",
+        "M11 11 unconditional missing row retains its error",
+        "M14 14 unconditional state save still writes"
+      ]
+    },
+    {
+      "id": "p2p-build-and-types",
+      "kind": "PASS_TO_PASS",
+      "sentence": "custom-repository type compatibility",
+      "checks": [
+        "pnpm -r run build and pnpm -r run --if-present typecheck succeed on the original workspace configuration (before any hidden file is added)"
+      ]
+    },
+    {
+      "id": "p2p-upstream-regressions",
+      "kind": "PASS_TO_PASS",
+      "sentence": "Preserve drain results, counters, ordering, limits, timers, notifications, connection ownership, direct unlocked behavior, unconditional saves",
+      "checks": [
+        "original suites at exact counts: packages/agenda 207, packages/postgres-backend 233, packages/redis-backend 235"
+      ]
+    }
+  ]
+}

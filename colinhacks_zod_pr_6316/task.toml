@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = ["/app/packages/zod/src"]
+
+[task]
+name = "originbench/colinhacks_zod_pr_6316"
+version = "1.0.0"
+description = "Make building a failed-parse error in zod v4 cheap: render the message lazily and at most once, keep helpers off each instance, make adding issues cost linear work, and never touch objects or prototypes zod does not own, with nothing observable changed (TypeScript)."
+authors = [{ name = "Ayush Gupta" }]
+keywords = ["typescript", "zod", "performance", "lazy-evaluation", "error-handling", "prototypes", "garbage-collection"]
+
+[metadata]
+language = "TypeScript"
+framework = "Node.js 22 (vitest 4, tsx, TypeScript 5.5)"
+workflow = "Performance debugging"
+domain = "Software engineering"
+subdomain = "Web, API, and networking software"
+origin = "repository"
+repository = "https://github.com/colinhacks/zod"
+issue = "https://github.com/colinhacks/zod/pull/6316"
+base_commit = "f722bcddab2bb02bb7c2d801d736f042b99a2cfb"
+expert_minutes = 300
+agent_tools = ["bash", "node", "vitest", "tsc"]
+verifier_tools = ["bash", "node", "python3"]
+
+[agent]
+timeout_sec = 2400
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 2400
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 1200
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "no-network"

@@ -1,0 +1,143 @@
+inserted /app/include (54 files) and /app/single_include (3 files) into the pristine starter
+=== runner_entry.sh (user runner, env -i, total limit 2100 s)
+runner_entry.sh exit code: 0
+--- runner stderr (last 60 lines)
+compile+gate: 166 s
+G3 unit-json_patch: rc=0 test cases [     10 |   10  | 0  | 1 ] assertions [  1457 | 1457  | 0  |]
+G3 unit-json_pointer: rc=0 test cases [        8 |      8  | 0  | 0 ] assertions [  211102 | 211102  | 0  |]
+G3 unit-diagnostics: rc=0 test cases [      8 |    8  | 0  | 0 ] assertions [  2141 | 2141  | 0  |]
+G3 unit-ordered_json: rc=0 test cases [    5 |  5  | 0  | 0 ] assertions [  49 | 49  | 0  |]
+G3 unit-alt-string: rc=0 test cases [    1 |  1  | 0  | 0 ] assertions [  69 | 69  | 0  |]
+unit-test gate: 304 s
+total: 304 s
+=== measured counters (valgrind: ir = instructions in the measured call, blocks/bytes = heap allocated by it)
+COUNTERS A1 blocks=5192 bytes=555763 ir=11047736 peak=1953224
+COUNTERS A2 blocks=4410 bytes=1774038 ir=23601433 peak=2129858
+COUNTERS A3 blocks=10419 bytes=611226 ir=5781287 peak=2194568
+COUNTERS A4 blocks=3624 bytes=203104 ir=2006146 peak=700136
+COUNTERS A5 blocks=12077 bytes=2384459 ir=12821570 peak=2833096
+COUNTERS A6 blocks=3710 bytes=964166 ir=7050935 peak=1209330
+COUNTERS A7 ir=6413061
+COUNTERS A8 ir=1697029
+COUNTERS B1 blocks=3744 bytes=1720665 ir=20109288 peak=1534594
+COUNTERS B2 blocks=5192 bytes=555763 ir=10571533 peak=1953224
+COUNTERS B3 blocks=7147 bytes=665058 ir=11102013 peak=1954717
+COUNTERS B4 blocks=3618 bytes=207150 ir=2120305 peak=487153
+COUNTERS B5 blocks=10419 bytes=611226 ir=5725242 peak=2194568
+COUNTERS B6 blocks=11242 bytes=2380400 ir=19144793 peak=2333208
+COUNTERS B7 blocks=12077 bytes=2384459 ir=12286137 peak=2833096
+COUNTERS B8 ir=1861445
+COUNTERS B9 blocks=3458 bytes=1397134 ir=18427696 peak=1703106
+COUNTERS B10 blocks=6233 bytes=349611 ir=3450118 peak=1338064
+COUNTERS B11 blocks=7285 bytes=1300502 ir=7458596 peak=1672912
+COUNTERS B12 ir=3741642
+COUNTERS C1 blocks=26414 bytes=1522264 ir=26145574 peak=1123721
+COUNTERS C2 blocks=6571 bytes=366484 ir=3410165 peak=1171117
+COUNTERS C3 blocks=3829 bytes=206752 ir=1693860 peak=354986
+COUNTERS C4 blocks=3239 bytes=177500 ir=1734115 peak=618183
+COUNTERS C5 blocks=31385 bytes=1707377 ir=13350434 peak=2264117
+COUNTERS C6 blocks=3214 bytes=950544 ir=3746329 peak=915920
+COUNTERS C7 blocks=6172 bytes=1219932 ir=5965998 peak=1495616
+COUNTERS C8 blocks=3028 bytes=458199 ir=3228603 peak=654560
+COUNTERS C9 blocks=2413 bytes=156392 ir=3807880 peak=844488
+COUNTERS C10 blocks=4334 bytes=424159 ir=10133676 peak=1662488
+COUNTERS C12 ir=1736867
+COUNTERS E2 end_blocks_1=0 end_blocks_9=0 end_bytes_9=0 peak_1=457096 peak_9=457096
+COUNTERS F5 blocks=2323 bytes=707063 peak=835498
+COUNTERS F1 blocks=862 bytes=813351 ir=8393171 peak=960262
+COUNTERS F2 blocks=83 bytes=3828 ir=37843 peak=111796
+COUNTERS F3 blocks=3102 bytes=340430 ir=7294767 peak=1012832
+=== checks
+G1 PASS
+G2 PASS
+A1 FAIL counters.ir le 9942962.0 (got 11047736.0); counters.blocks le 2596.0 (got 5192.0); counters.bytes le 416822.0 (got 555763.0)
+A2 FAIL counters.ir le 21241289.0 (got 23601433.0); counters.blocks le 2205.0 (got 4410.0); counters.bytes le 1330528.0 (got 1774038.0)
+A3 FAIL counters.ir le 5203158.0 (got 5781287.0); counters.blocks le 6772.0 (got 10419.0); counters.bytes le 488980.0 (got 611226.0)
+A4 FAIL counters.ir le 1805531.0 (got 2006146.0); counters.blocks le 2355.0 (got 3624.0); counters.bytes le 162483.0 (got 203104.0)
+A5 FAIL counters.ir le 10898334.0 (got 12821570.0); counters.blocks le 9661.0 (got 12077.0); counters.bytes le 1430675.0 (got 2384459.0)
+A6 FAIL counters.ir le 5993294.0 (got 7050935.0); counters.blocks le 2968.0 (got 3710.0); counters.bytes le 578499.0 (got 964166.0)
+A7 FAIL counters.ir le 5130448.0 (got 6413061.0)
+A8 FAIL counters.ir le 1357623.0 (got 1697029.0)
+B1 FAIL counters.ir le 18098359.0 (got 20109288.0); counters.blocks le 1872.0 (got 3744.0); counters.bytes le 1290498.0 (got 1720665.0)
+B2 FAIL counters.ir le 9514379.0 (got 10571533.0); counters.blocks le 2596.0 (got 5192.0); counters.bytes le 416822.0 (got 555763.0)
+B3 FAIL counters.ir le 9991811.0 (got 11102013.0); counters.blocks le 3573.0 (got 7147.0); counters.bytes le 498793.0 (got 665058.0)
+B4 FAIL counters.ir le 1908274.0 (got 2120305.0); counters.blocks le 2351.0 (got 3618.0); counters.bytes le 165720.0 (got 207150.0)
+B5 FAIL counters.ir le 5152717.0 (got 5725242.0); counters.blocks le 6772.0 (got 10419.0); counters.bytes le 488980.0 (got 611226.0)
+B6 FAIL counters.ir le 16273074.0 (got 19144793.0); counters.blocks le 8993.0 (got 11242.0); counters.bytes le 1428240.0 (got 2380400.0)
+B7 FAIL counters.ir le 10443216.0 (got 12286137.0); counters.blocks le 9661.0 (got 12077.0); counters.bytes le 1430675.0 (got 2384459.0)
+B8 FAIL counters.ir le 1489156.0 (got 1861445.0)
+B9 FAIL counters.ir le 16584926.0 (got 18427696.0); counters.blocks le 1729.0 (got 3458.0); counters.bytes le 1047850.0 (got 1397134.0)
+B10 FAIL counters.ir le 3105106.0 (got 3450118.0); counters.blocks le 4051.0 (got 6233.0); counters.bytes le 279688.0 (got 349611.0)
+B11 FAIL counters.ir le 6339806.0 (got 7458596.0); counters.blocks le 5828.0 (got 7285.0); counters.bytes le 780301.0 (got 1300502.0)
+B12 FAIL counters.ir le 2993313.0 (got 3741642.0)
+C1 FAIL counters.ir le 23531016.0 (got 26145574.0); counters.blocks le 17169.0 (got 26414.0); counters.bytes le 1217811.0 (got 1522264.0)
+C2 FAIL counters.ir le 3069148.0 (got 3410165.0); counters.blocks le 4271.0 (got 6571.0); counters.bytes le 293187.0 (got 366484.0)
+C3 FAIL counters.ir le 1524474.0 (got 1693860.0); counters.blocks le 2488.0 (got 3829.0); counters.bytes le 165401.0 (got 206752.0)
+C4 FAIL counters.ir le 1560703.0 (got 1734115.0); counters.blocks le 2105.0 (got 3239.0); counters.bytes le 142000.0 (got 177500.0)
+C5 FAIL counters.ir le 12015390.0 (got 13350434.0); counters.blocks le 20400.0 (got 31385.0); counters.bytes le 1365901.0 (got 1707377.0)
+C6 FAIL counters.ir le 3184379.0 (got 3746329.0); counters.blocks le 2571.0 (got 3214.0); counters.bytes le 570326.0 (got 950544.0)
+C7 FAIL counters.ir le 5071098.0 (got 5965998.0); counters.blocks le 4937.0 (got 6172.0); counters.bytes le 731959.0 (got 1219932.0)
+C8 FAIL counters.ir le 2744312.0 (got 3228603.0); counters.blocks le 2422.0 (got 3028.0); counters.bytes le 274919.0 (got 458199.0)
+C9 FAIL counters.ir le 3427092.0 (got 3807880.0); counters.blocks le 1206.0 (got 2413.0); counters.bytes le 117294.0 (got 156392.0)
+C10 FAIL counters.ir le 9120308.0 (got 10133676.0); counters.blocks le 2167.0 (got 4334.0); counters.bytes le 318119.0 (got 424159.0)
+C12 FAIL counters.ir le 1389493.0 (got 1736867.0)
+D1 PASS
+D2 PASS
+D3 PASS
+D4 PASS
+D5 PASS
+D6 PASS
+E1 PASS
+E2 PASS
+F1 FAIL counters.ir le 7134195.0 (got 8393171.0); counters.blocks le 689.0 (got 862.0); counters.bytes le 488010.0 (got 813351.0)
+F2 FAIL counters.ir le 34058.0 (got 37843.0); counters.blocks le 53.0 (got 83.0); counters.bytes le 3062.0 (got 3828.0)
+F3 FAIL counters.ir le 6565290.0 (got 7294767.0); counters.blocks le 1551.0 (got 3102.0); counters.bytes le 255322.0 (got 340430.0)
+F5 FAIL counters.blocks le 1858.0 (got 2323.0); counters.bytes le 424237.0 (got 707063.0)
+G3 PASS
+CASE f2p-patch-inplace-records failed
+CASE f2p-patch-inplace-chains failed
+CASE f2p-diff-records failed
+CASE f2p-diff-chains failed
+CASE f2p-unflatten-records failed
+CASE f2p-unflatten-chains failed
+CASE f2p-flatten-records failed
+CASE f2p-flatten-chains failed
+CASE f2p-patch-ordered-json failed
+CASE f2p-patch-custom-string failed
+CASE f2p-patch-copying-entry-point failed
+CASE f2p-diff-ordered-json failed
+CASE f2p-diff-custom-string failed
+CASE f2p-unflatten-ordered-json failed
+CASE f2p-unflatten-custom-string failed
+CASE f2p-flatten-custom-string failed
+CASE f2p-single-header-patch failed
+CASE f2p-single-header-diff failed
+CASE f2p-single-header-unflatten failed
+CASE f2p-single-header-flatten failed
+CASE f2p-diff-reordered-wide-ordered-json failed
+CASE f2p-diff-large-array failed
+CASE f2p-diff-array-of-arrays failed
+CASE f2p-diff-escaped-keys failed
+CASE f2p-diff-every-value-changed failed
+CASE f2p-unflatten-array-of-arrays failed
+CASE f2p-unflatten-large-array failed
+CASE f2p-unflatten-wide-object failed
+CASE f2p-patch-wide-object failed
+CASE f2p-patch-array failed
+CASE f2p-flatten-wide-object failed
+CASE f2p-unflatten-long-chain failed
+CASE f2p-diff-long-chain failed
+CASE f2p-patch-ordered-json-records failed
+CASE f2p-unflatten-peak-heap failed
+CASE p2p-flatten-results-unchanged passed
+CASE p2p-unflatten-results-unchanged passed
+CASE p2p-diff-results-unchanged passed
+CASE p2p-patch-results-and-failure-state passed
+CASE p2p-round-trips-unchanged passed
+CASE p2p-single-header-results-unchanged passed
+CASE p2p-repeated-calls-independent passed
+CASE p2p-no-memory-retained passed
+CASE p2p-headers-compile passed
+CASE p2p-public-api-smoke passed
+CASE p2p-upstream-unit-tests passed
+REWARD 0 (FAIL_TO_PASS 0/35, PASS_TO_PASS failures 0)

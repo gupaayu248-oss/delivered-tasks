@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = ["/app/packages/vitest/src", "/app/packages/utils/src", "/app/packages/web-worker/src"]
+
+[task]
+name = "originbench/vitest_dev_vitest_pr_11750"
+version = "1.0.0"
+description = "Stop Vitest from compiling inline base64 source maps into every module it evaluates: across the threads, forks, vmThreads and vmForks pools and the in-process server runner, ordinary runs compile zero inline map payload and map-heavy modules shrink to at most 75% of today's compiled characters, while values, errors, mapped stack locations, filesystem-cache reloads, debugger source maps and edited files keep working (TypeScript)."
+authors = [{ name = "Ayush Gupta" }]
+keywords = ["typescript", "vitest", "source-maps", "module-runner", "performance", "inspector", "module-cache"]
+
+[metadata]
+language = "TypeScript"
+framework = "Node.js 24 (pnpm 11, rollup, vitest)"
+workflow = "Performance debugging"
+domain = "Software engineering"
+subdomain = "Testing and quality engineering"
+origin = "repository"
+repository = "https://github.com/vitest-dev/vitest"
+issue = "https://github.com/vitest-dev/vitest/pull/11750"
+base_commit = "f21f224bad11e738840bda1f4b6d64dd7de4a425"
+expert_minutes = 300
+agent_tools = ["bash", "node", "pnpm", "git"]
+verifier_tools = ["bash", "node", "pnpm", "python3"]
+
+[agent]
+timeout_sec = 2400
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 2400
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "no-network"

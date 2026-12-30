@@ -1,0 +1,39 @@
+{
+  "task": "originbench/facebook_zstd_pr_4993",
+  "revision": "1.0.0",
+  "date": "2026-12-29",
+  "method": "both images built from this package with --network none; only /app/lib and /app/programs and /app/tests transferred to the separate verifier",
+  "runs": [
+    {
+      "run": "oracle/run_1",
+      "reward": 1.0,
+      "cases": 32,
+      "passed": 32,
+      "failed": []
+    },
+    {
+      "run": "nop/run_1",
+      "reward": 0.0,
+      "cases": 32,
+      "passed": 16,
+      "failed": [
+        "f2p-package-example-builds",
+        "f2p-package-zero-diagnostics",
+        "f2p-static-flavour-builds-alone",
+        "f2p-dynamic-flavour-builds-alone",
+        "f2p-dynamic-flavour-links-dll",
+        "f2p-static-flavour-embeds-library",
+        "f2p-debug-profile-clean",
+        "f2p-ndebug-profile-clean",
+        "f2p-static-flavour-runs-correctly",
+        "f2p-dynamic-flavour-runs-correctly",
+        "f2p-exact-exported-scenarios",
+        "f2p-strict-flags-kept",
+        "f2p-relocated-parallel-build",
+        "f2p-clean-then-rebuild",
+        "f2p-incremental-rebuilds",
+        "f2p-vs-headers-resolve"
+      ]
+    }
+  ]
+}
